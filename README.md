@@ -1,6 +1,6 @@
 # 🎀 KittySkin
 
-Hello Kitty来和你聊天咯 嘻嘻
+Hello Kitty来和你聊天咯 嘻嘻 ꉂ • ༚ • ིྀต੭🎀
 
 ## 预览
 
