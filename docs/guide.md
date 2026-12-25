@@ -1,11 +1,15 @@
 # 🎀 KittySkin
 
-- 缺少编译工具时，在终端运行 `xcode-select --install`。
-- 每款主题单独保存深浅色设置。「恢复默认」只重置当前主题的当前外观。
-- 预览页仅供试色。启动器会记住上次保存的设置，字体跟随 ChatGPT。
-- 参照版本为 26.1218.51550，应用标识为 `com.openai.codex`。预览使用模拟对话，尚未实测新版在真实聊天中的效果。
-- 启动器不改写官方应用，不开放网络调试端口。若签名检查失败或样式异常，请用原版。
+- 仅支持 Apple 芯片 Mac，最低系统版本为 macOS 13。安装 DMG 无需编译工具。
+- 适配目标为 `/Applications/ChatGPT.app`（`com.openai.codex`，参照版本 26.1218.51550）。
+- 每款主题单独保存深浅色设置。「恢复默认」只重置当前外观。
+- 启动器通过本地调试管道加载样式，不修改官方应用，不开放网络端口。使用时请勿强退 KittySkin。
+- 若系统拦截或应用不兼容，请直接打开原版。预览使用模拟对话。
 
-## 开发
+## 从源码构建
 
-在 [themes.json](../src/themes.json) 调色。运行 `python3 preview/render.py` 更新预览，运行 `./tests/run.sh` 构建并测试。
+需要 Apple 命令行工具。缺少时运行 `xcode-select --install`。
+
+- `./build.command` 生成 `build/KittySkin.app`。
+- `./package.sh` 生成 DMG 和 SHA-256 校验文件。
+- 修改 [themes.json](../src/themes.json) 后，运行 `python3 preview/render.py` 更新预览，运行 `./tests/run.sh` 测试。

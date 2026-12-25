@@ -2,9 +2,11 @@
 
 Hello Kitty来和你聊天咯 嘻嘻 ꉂ • ༚ • ིྀต੭🎀
 
+**[下载 KittySkin.dmg](https://github.com/yayayida/KittySkin/releases/latest/download/KittySkin.dmg)** · [版本记录](https://github.com/yayayida/KittySkin/releases)
+
 ## 预览
 
-默认是草莓牛乳。切换深浅色时，主题不变。
+适用于 Mac。默认是草莓牛乳。
 
 | 主题 | 浅色 | 深色 |
 | :--- | :---: | :---: |
@@ -16,16 +18,14 @@ Hello Kitty来和你聊天咯 嘻嘻 ꉂ • ༚ • ིྀต੭🎀
 
 [下载源码](https://github.com/yayayida/KittySkin/archive/refs/heads/main.zip)，解压后打开 `preview.html` 试色。
 
-## 使用
+## 安装
 
-需要 Apple 命令行工具和位于 `/Applications` 的 ChatGPT.app。
-
-1. 在项目目录运行 `./build.command`。
+1. 打开 DMG，把 KittySkin 拖到「应用程序」。
 2. 保存草稿，按 ⌘Q 退出 ChatGPT。
-3. 打开 `build/KittySkin.app`，选好颜色，点「保存并启动」。
+3. 打开 KittySkin，选好颜色，点「保存并启动」。
 
-想换回原版？退出后直接打开 ChatGPT 即可。
+仅支持 M 系列 Mac，需 macOS 13 及以上和兼容的 `/Applications/ChatGPT.app`。非官方皮肤，应用更新后可能失效。退出后直接打开 ChatGPT 即可恢复原版。
 
-非官方皮肤，通过本地调试管道加载样式。请只运行可信源码，使用时别强退 KittySkin。应用更新后可能失效。
+安装包未使用 Developer ID 签名，未经 Apple 公证。首次打开可能被拦截，请参阅 [Apple 说明](https://support.apple.com/zh-cn/102445)。
 
 [使用说明](docs/guide.md) · [MIT 代码许可](LICENSE) · [素材与致谢](NOTICE.md)

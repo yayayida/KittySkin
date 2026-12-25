@@ -32,7 +32,7 @@ static NSString *makeCSS(NSString *dir,NSDictionary *c,NSDictionary *pair) {
     NSArray *parts=[coat componentsSeparatedByString:@"/*::"];
     if(parts.count!=5)return nil;
     [css appendString:parts[0]];
-    // Scope only switches that differ by appearance.
+    // Scope mode-specific switches.
     for(int i=1;i<5;i++){
         BOOL light=[pair[@"light"][Faces+i-1] boolValue];
         BOOL dark=[pair[@"dark"][Faces+i-1] boolValue];

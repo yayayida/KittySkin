@@ -1,4 +1,4 @@
-"""Make a standalone, offline theme preview with no third-party dependencies."""
+"""Build the offline preview."""
 import re, json, base64
 from pathlib import Path
 p=Path(__file__).resolve().parent

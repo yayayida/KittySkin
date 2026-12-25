@@ -28,7 +28,7 @@ static inline BOOL validOptions(NSDictionary *c, NSArray *v) {
     return YES;
 }
 
-// Colors follow the theme, controls follow the appearance.
+// Theme colors, per-mode controls.
 static inline NSDictionary *palettesForTheme(NSDictionary *c,NSUInteger index) {
     if(index>=[c[@"themes"] count])return nil;
     NSDictionary *t=c[@"themes"][index];

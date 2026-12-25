@@ -1,7 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <spawn.h>
 #import <sys/wait.h>
-#import <sys/event.h>
 #import <poll.h>
 #import <signal.h>
 #import <fcntl.h>
@@ -49,7 +48,7 @@ static NSString *payload(NSString *css) {
         "document.adoptedStyleSheets=[...document.adoptedStyleSheets,style];"
         "Object.defineProperty(document,'__kittySkinV2',{value:true});return true;})()",quoted];
 }
-// Limit injection to the local app UI.
+// Local UI only.
 static BOOL eligible(NSDictionary *t){
     if(![t[@"type"] isEqual:@"page"]||![t[@"url"] isKindOfClass:NSString.class])return NO;
     NSString *url=t[@"url"];
