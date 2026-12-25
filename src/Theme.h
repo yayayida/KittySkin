@@ -1,7 +1,5 @@
 #import <Foundation/Foundation.h>
 
-// Each appearance has its own preference vector.
-// Store integers only. No free-form styles, scripts or remote resources.
 enum { Theme, Mine, Reply, Opacity, PatternAmount, Radius, Shine, Faces, Activity, Reading, Motion, OptionCount };
 static inline NSDictionary *loadCatalog(NSString *dir) {
     NSData *d=[NSData dataWithContentsOfFile:[dir stringByAppendingPathComponent:@"themes.json"]];
@@ -30,9 +28,34 @@ static inline BOOL validOptions(NSDictionary *c, NSArray *v) {
     return YES;
 }
 
+// Colors follow the theme, controls follow the appearance.
+static inline NSDictionary *palettesForTheme(NSDictionary *c,NSUInteger index) {
+    if(index>=[c[@"themes"] count])return nil;
+    NSDictionary *t=c[@"themes"][index];
+    NSMutableArray *light=[c[@"defaults"] mutableCopy], *dark=[c[@"darkDefaults"] mutableCopy];
+    for(NSMutableArray *v in @[light,dark]){
+        v[Theme]=@(index);v[Mine]=t[@"mine"];v[Reply]=t[@"bot"];
+    }
+    return @{@"light":light,@"dark":dark};
+}
 static inline NSDictionary *defaultPalettes(NSDictionary *c) {
-    return c ? @{@"light":c[@"defaults"],@"dark":c[@"darkDefaults"]} : nil;
+    return palettesForTheme(c,[c[@"defaults"][Theme] unsignedIntegerValue]);
 }
 static inline BOOL validPalettes(NSDictionary *c, NSDictionary *pair) {
-    return [pair isKindOfClass:NSDictionary.class] && validOptions(c,pair[@"light"]) && validOptions(c,pair[@"dark"]);
+    return [pair isKindOfClass:NSDictionary.class] && validOptions(c,pair[@"light"]) &&
+        validOptions(c,pair[@"dark"]) && [pair[@"light"][Theme] isEqual:pair[@"dark"][Theme]];
+}
+
+static inline NSMutableArray *loadProfiles(NSDictionary *c, NSDictionary *saved, NSDictionary *legacy){
+    NSMutableArray *profiles=[NSMutableArray array];
+    for(NSUInteger i=0;i<[c[@"themes"] count];i++){
+        NSDictionary *pair=palettesForTheme(c,i);
+        for(NSString *mode in @[@"light",@"dark"]){
+            NSArray *v=[saved[@(i).stringValue] isKindOfClass:NSDictionary.class]?saved[@(i).stringValue][mode]:nil;
+            if(!v)v=legacy[mode];
+            if(validOptions(c,v)&&[v[Theme] unsignedIntegerValue]==i)[pair[mode] setArray:v];
+        }
+        [profiles addObject:pair];
+    }
+    return profiles;
 }

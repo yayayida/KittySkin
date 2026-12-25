@@ -1,4 +1,3 @@
-// KittySkin for the signed Codex desktop app. ARC, Foundation, no web server.
 #import <Foundation/Foundation.h>
 #import <spawn.h>
 #import <sys/wait.h>
@@ -50,7 +49,7 @@ static NSString *payload(NSString *css) {
         "document.adoptedStyleSheets=[...document.adoptedStyleSheets,style];"
         "Object.defineProperty(document,'__kittySkinV2',{value:true});return true;})()",quoted];
 }
-// Only the app's own main UI page is eligible. No DOM reads, scripts from disk or network.
+// Limit injection to the local app UI.
 static BOOL eligible(NSDictionary *t){
     if(![t[@"type"] isEqual:@"page"]||![t[@"url"] isKindOfClass:NSString.class])return NO;
     NSString *url=t[@"url"];
@@ -164,7 +163,7 @@ static NSString *selection(NSString *dir, BOOL isOpen) {
 }
 
 #import "Theme.m"
-#ifndef PEACH_TEST
+#ifndef KITTYSKIN_TEST
 int main(int argc,char **argv){@autoreleasepool{
     BOOL check=argc==2&&strcmp(argv[1],"--check")==0;
     NSString *dir=NSBundle.mainBundle.resourcePath;

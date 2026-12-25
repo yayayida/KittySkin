@@ -24,5 +24,5 @@ static void draw(int size, NSString *name){
  [[b representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:name atomically:YES];
 }
 int main(){@autoreleasepool{
- for(NSNumber *n in @[@16,@32,@128,@256,@512])for(int j=1;j<=2;j++)draw(n.intValue*j,[NSString stringWithFormat:@"build/Peach.iconset/icon_%@x%@%@.png",n,n,j==1?@"":@"@2x"]);
+ for(NSNumber *n in @[@16,@32,@128,@256,@512])for(int j=1;j<=2;j++)draw(n.intValue*j,[NSString stringWithFormat:@"build/KittySkin.iconset/icon_%@x%@%@.png",n,n,j==1?@"":@"@2x"]);
 }}

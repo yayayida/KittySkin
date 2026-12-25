@@ -53,7 +53,9 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
 @property(strong) NSMutableArray *values,*controls,*labels;
 @property(strong) NSDictionary *data;
 @property(strong) Sampler *sample;
-@property(strong) NSDictionary *palettes;
+@property(strong) NSArray *profiles;
+@property NSUInteger selected;
+-(void)switchMode:(id)sender;
 @property(strong) NSSegmentedControl *modes;
 @property(strong) NSPanel *window;
 @end
@@ -69,20 +71,21 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
 }
 -(void)edit:(NSControl*)sender{
     NSInteger i=sender.tag;
-    _values[i]=@(i<3?[(NSPopUpButton*)sender indexOfSelectedItem]:sender.intValue);
     if(i==Theme){
-        NSDictionary *t=_data[@"themes"][[_values[Theme] intValue]];
-        _values[Mine]=t[@"mine"];_values[Reply]=t[@"bot"];
+        _selected=[(NSPopUpButton*)sender indexOfSelectedItem];
+        [self switchMode:nil];
+        return;
     }
+    _values[i]=@(i<3?[(NSPopUpButton*)sender indexOfSelectedItem]:sender.intValue);
     [self refresh];
 }
 -(void)switchMode:(id)sender{
     _sample.dark=_modes.selectedSegment==1;
-    _values=_palettes[_sample.dark?@"dark":@"light"];
+    _values=_profiles[_selected][_sample.dark?@"dark":@"light"];
     [self refresh];
 }
 -(void)reset:(id)sender{
-    [_values setArray:_data[_sample.dark?@"darkDefaults":@"defaults"]];
+    [_values setArray:palettesForTheme(_data,_selected)[_sample.dark?@"dark":@"light"]];
     [self refresh];
 }
 -(void)done:(id)sender{[NSApp stopModalWithCode:NSModalResponseOK];}
@@ -132,7 +135,7 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
         ctl.tag=i;ctl.target=self;ctl.action=@selector(edit:);[ctl setAccessibilityLabel:labels[i]];
         [box addSubview:ctl];[_controls addObject:ctl];
     }
-    label(box,running?@"保存后按 ⌘Q 退出 ChatGPT，再打开 KittySkin。":@"浅色和深色分开保存。",NSMakeRect(24,76,452,22),12,NO);
+    label(box,running?@"保存后按 ⌘Q 退出 ChatGPT，再打开 KittySkin。":@"切换深浅色会保留主题。每款主题单独记住你的设置。",NSMakeRect(24,76,452,22),12,NO);
     NSArray *titles=@[@"恢复默认",@"取消",running?@"保存设置":@"保存并启动"];
     for(int i=0;i<3;i++){
         NSButton *b=[NSButton buttonWithTitle:titles[i] target:self action:i==0?@selector(reset:):i==1?@selector(cancel:):@selector(done:)];
@@ -148,30 +151,31 @@ int main(int argc,char **argv){@autoreleasepool{
     [NSApplication sharedApplication];[NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];[NSApp finishLaunching];
     Picker *p=[Picker new];p.data=loadCatalog(dir);if(!p.data)return 2;
     NSUserDefaults *prefs=[[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin"];
-    NSDictionary *saved=[prefs dictionaryForKey:@"palettes-v3"];
-    if(!validPalettes(p.data,saved)){
-        NSArray *legacy=[prefs arrayForKey:@"palette-v2"];
-        saved=validOptions(p.data,legacy)?@{@"light":legacy,@"dark":p.data[@"darkDefaults"]}:defaultPalettes(p.data);
-    }
-    p.palettes=@{@"light":[saved[@"light"] mutableCopy],@"dark":[saved[@"dark"] mutableCopy]};
+    NSDictionary *saved=[prefs dictionaryForKey:@"profiles-v4"];
+    NSDictionary *legacy=[prefs dictionaryForKey:@"palettes-v3"];
+    NSArray *v2=[prefs arrayForKey:@"palette-v2"];
+    if(!legacy && validOptions(p.data,v2))legacy=@{@"light":v2};
+    p.profiles=loadProfiles(p.data,saved,saved?nil:legacy);
+    NSNumber *last=saved[@"selected"];
+    p.selected=([last isKindOfClass:NSNumber.class]&&last.unsignedIntegerValue<p.profiles.count)
+        ?last.unsignedIntegerValue:[p.data[@"defaults"][Theme] unsignedIntegerValue];
     [p build:dir running:!strcmp(argv[2],"open")];
 #ifdef SNAPSHOT
-    p.modes.selectedSegment=0;[p switchMode:nil];[p reset:nil];
-    for(int i=0;i<[p.data[@"themes"] count];i++){NSPopUpButton *menu=p.controls[0];[menu selectItemAtIndex:i];[p edit:menu];if(!validOptions(p.data,p.values))return 4;}
-    if([p.controls[0] indexOfSelectedItem]==4 && [p.controls[Reply] indexOfSelectedItem]!=1)return 8;
-    NSArray *lightBefore=[p.values copy];
-    p.modes.selectedSegment=1;[p switchMode:nil];[p reset:nil];
-    if(!p.sample.dark||![p.values isEqual:p.data[@"darkDefaults"]])return 9;
-    if([p.controls[Opacity] intValue]!=100||[p.controls[Shine] intValue]!=65)return 10;
-    p.modes.selectedSegment=0;[p switchMode:nil];
-    if(![p.values isEqual:lightBefore])return 11;
-    [p reset:nil];
-    if(![p.values isEqual:p.data[@"defaults"]]||![p.window.title isEqual:@"🎀 KittySkin"])return 6;
-    for(int i=0;i<OptionCount;i++){
-        NSControl *control=p.controls[i];
-        NSInteger actual=i<3?[(NSPopUpButton*)control indexOfSelectedItem]:control.integerValue;
-        if(actual!=[p.values[i] integerValue])return 7;
+    if(![p.window.title isEqual:@"🎀 KittySkin"])return 6;
+    for(NSUInteger t=0;t<p.profiles.count;t++){
+        NSPopUpButton *menu=p.controls[Theme];[menu selectItemAtIndex:t];[p edit:menu];
+        for(int dark=0;dark<2;dark++){
+            p.modes.selectedSegment=dark;[p switchMode:nil];[p reset:nil];
+            if(p.sample.dark!=dark||[p.values[Theme] unsignedIntegerValue]!=t)return 9;
+            if([p.controls[Opacity] intValue]!=(dark?100:61)||[p.controls[Shine] intValue]!=(dark?65:7))return 10;
+            for(int i=0;i<OptionCount;i++){
+                NSControl *control=p.controls[i];
+                NSInteger actual=i<3?[(NSPopUpButton*)control indexOfSelectedItem]:control.integerValue;
+                if(actual!=[p.values[i] integerValue])return 7;
+            }
+        }
     }
+    p.selected=[p.data[@"defaults"][Theme] unsignedIntegerValue];[p switchMode:nil];
     NSView *view=p.window.contentView;
     NSBitmapImageRep *bmp=[view bitmapImageRepForCachingDisplayInRect:view.bounds];
     [view cacheDisplayInRect:view.bounds toBitmapImageRep:bmp];
@@ -179,9 +183,13 @@ int main(int argc,char **argv){@autoreleasepool{
 #else
     [NSApp activateIgnoringOtherApps:YES];
     if([NSApp runModalForWindow:p.window]!=NSModalResponseOK)return 0;
-    if(!validPalettes(p.data,p.palettes))return 3;
-    [prefs setObject:p.palettes forKey:@"palettes-v3"];[prefs synchronize];
-    NSData *result=[NSJSONSerialization dataWithJSONObject:p.palettes options:0 error:nil];
+    NSMutableDictionary *store=[@{@"selected":@(p.selected)} mutableCopy];
+    for(NSUInteger i=0;i<p.profiles.count;i++){
+        if(!validPalettes(p.data,p.profiles[i]))return 3;
+        store[@(i).stringValue]=p.profiles[i];
+    }
+    [prefs setObject:store forKey:@"profiles-v4"];[prefs synchronize];
+    NSData *result=[NSJSONSerialization dataWithJSONObject:p.profiles[p.selected] options:0 error:nil];
     fwrite(result.bytes,1,result.length,stdout);return 0;
 #endif
 }}

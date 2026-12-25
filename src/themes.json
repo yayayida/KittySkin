@@ -16,15 +16,15 @@
         "trim": "#ed99ba"
       },
       "dark": {
-        "page": "#2a2026",
-        "rail": "#432e3a",
-        "card": "#43323e",
-        "ridge": "#705467",
-        "folder": "#384e48",
-        "ink": "#f7e6eb",
-        "accent": "#f1b0cb",
-        "pad": "#513342",
-        "trim": "#b16c86"
+        "page": "#374449",
+        "rail": "#4a646b",
+        "card": "#4b5a60",
+        "ridge": "#8ba9aa",
+        "folder": "#506f70",
+        "ink": "#fff4e9",
+        "accent": "#ffe3d1",
+        "pad": "#805747",
+        "trim": "#f7ba9d"
       }
     },
     {
@@ -43,15 +43,15 @@
         "trim": "#91afe4"
       },
       "dark": {
-        "page": "#1d2236",
-        "rail": "#273756",
-        "card": "#313959",
-        "ridge": "#526897",
-        "folder": "#454269",
-        "ink": "#e8efff",
-        "accent": "#c0ceff",
-        "pad": "#314167",
-        "trim": "#779ada"
+        "page": "#35394a",
+        "rail": "#49556e",
+        "card": "#4a5065",
+        "ridge": "#818ca8",
+        "folder": "#605b76",
+        "ink": "#f4f5ff",
+        "accent": "#dae6ff",
+        "pad": "#545f7d",
+        "trim": "#aabfe5"
       }
     },
     {
@@ -70,15 +70,15 @@
         "trim": "#91bd93"
       },
       "dark": {
-        "page": "#1a2721",
-        "rail": "#263e33",
-        "card": "#2f4037",
-        "ridge": "#506f59",
-        "folder": "#544935",
-        "ink": "#f0f5da",
-        "accent": "#b5dfad",
-        "pad": "#324b3a",
-        "trim": "#79a682"
+        "page": "#343f3a",
+        "rail": "#4a6057",
+        "card": "#4d5b55",
+        "ridge": "#839b8b",
+        "folder": "#69634f",
+        "ink": "#f3fbef",
+        "accent": "#dbf4df",
+        "pad": "#50695c",
+        "trim": "#a7ceae"
       }
     },
     {
@@ -97,15 +97,15 @@
         "trim": "#f394aa"
       },
       "dark": {
-        "page": "#2c1c24",
-        "rail": "#512d3a",
-        "card": "#49313c",
-        "ridge": "#845361",
-        "folder": "#644539",
-        "ink": "#ffe2ed",
-        "accent": "#ffb2c9",
-        "pad": "#572c3b",
-        "trim": "#d7829f"
+        "page": "#4b3e49",
+        "rail": "#745465",
+        "card": "#644e5d",
+        "ridge": "#b7879a",
+        "folder": "#73616a",
+        "ink": "#fff4f8",
+        "accent": "#ffe0e8",
+        "pad": "#80556a",
+        "trim": "#f2adc4"
       }
     },
     {
@@ -124,15 +124,15 @@
         "trim": "#d89961"
       },
       "dark": {
-        "page": "#281f1b",
-        "rail": "#45332a",
-        "card": "#453630",
-        "ridge": "#785644",
-        "folder": "#4c4836",
-        "ink": "#f5e4cf",
-        "accent": "#f6cca2",
-        "pad": "#51382a",
-        "trim": "#bf8555"
+        "page": "#403a34",
+        "rail": "#665546",
+        "card": "#5c5047",
+        "ridge": "#9b856f",
+        "folder": "#666449",
+        "ink": "#fff6e8",
+        "accent": "#ffe6c7",
+        "pad": "#6c5640",
+        "trim": "#e2ba89"
       }
     }
   ],
@@ -145,9 +145,9 @@
         "ink": "#582e45"
       },
       "dark": {
-        "fill": "#733755",
-        "side": "#ae6484",
-        "ink": "#ffe8ef"
+        "fill": "#805463",
+        "side": "#d998aa",
+        "ink": "#fff7f9"
       }
     },
     {
@@ -158,9 +158,9 @@
         "ink": "#51412d"
       },
       "dark": {
-        "fill": "#584931",
-        "side": "#95764d",
-        "ink": "#fff3c2"
+        "fill": "#68583f",
+        "side": "#d4b581",
+        "ink": "#fff8df"
       }
     },
     {
@@ -171,9 +171,9 @@
         "ink": "#1e493b"
       },
       "dark": {
-        "fill": "#284e48",
-        "side": "#488575",
-        "ink": "#dbfff2"
+        "fill": "#416860",
+        "side": "#92baad",
+        "ink": "#effff9"
       }
     },
     {
@@ -184,9 +184,9 @@
         "ink": "#44365e"
       },
       "dark": {
-        "fill": "#4a3a69",
-        "side": "#8973b0",
-        "ink": "#f5ecff"
+        "fill": "#625678",
+        "side": "#b5a3d7",
+        "ink": "#fbf6ff"
       }
     },
     {
@@ -197,9 +197,9 @@
         "ink": "#2d425b"
       },
       "dark": {
-        "fill": "#2a4665",
-        "side": "#658cb8",
-        "ink": "#e3f2ff"
+        "fill": "#4b617d",
+        "side": "#9ab7da",
+        "ink": "#f5faff"
       }
     },
     {
@@ -210,9 +210,9 @@
         "ink": "#5f3622"
       },
       "dark": {
-        "fill": "#634132",
-        "side": "#b17a54",
-        "ink": "#ffe5ce"
+        "fill": "#785642",
+        "side": "#d69f7d",
+        "ink": "#fff7ef"
       }
     },
     {
@@ -223,9 +223,9 @@
         "ink": "#533f38"
       },
       "dark": {
-        "fill": "#473d43",
-        "side": "#917469",
-        "ink": "#fff2ee"
+        "fill": "#62585c",
+        "side": "#c6b8b2",
+        "ink": "#fffaf6"
       }
     },
     {
@@ -236,16 +236,16 @@
         "ink": "#51322a"
       },
       "dark": {
-        "fill": "#5c3b36",
-        "side": "#a06b59",
-        "ink": "#fff3e8"
+        "fill": "#705346",
+        "side": "#c59c83",
+        "ink": "#fff7eb"
       }
     }
   ],
   "defaults": [
-    1,
-    4,
     3,
+    0,
+    6,
     61,
     48,
     32,
@@ -296,23 +296,23 @@
     "link": "#67418e"
   },
   "dark": {
-    "dot": "#c193ac",
-    "specular": "#ffffff56",
-    "violet": "#d3bbff50",
-    "cool": "#8ee3f34d",
-    "warm": "#ffabcc43",
-    "code": "#302938",
-    "note": "#3a314e",
-    "noteedge": "#716080",
-    "noteink": "#e2caff",
-    "folderink": "#b5d4be",
-    "threadink": "#f6bede",
-    "link": "#dabffc"
+    "dot": "#ead0c6",
+    "specular": "#fffbf55e",
+    "violet": "#f3dafa30",
+    "cool": "#e0ecff2e",
+    "warm": "#ffe0c326",
+    "code": "#393646",
+    "note": "#584f69",
+    "noteedge": "#9e8faf",
+    "noteink": "#f9edff",
+    "folderink": "#e4f5dc",
+    "threadink": "#ffdae3",
+    "link": "#fbebff"
   },
   "darkDefaults": [
+    3,
     0,
-    0,
-    1,
+    6,
     100,
     50,
     32,

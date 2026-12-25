@@ -1,11 +1,10 @@
-/* KittySkin 2.1, local chat only. No text parsing, no running effects. */
 @media screen and (forced-colors:none){
 .thread-scroll-container{
  --js-stationery:var(--ps-page);
  --js-wash:color-mix(in srgb,var(--ps-page) calc(100% - var(--ps-pattern)),transparent);
  --js-dot:color-mix(in srgb,var(--ps-dot) calc(var(--ps-pattern) * .42),transparent);
 }
-[data-app-shell-main-titlebar],[data-app-shell-main-pane],main[data-app-shell-main-surface],[data-thread-scroll-footer],[data-app-shell-page-header]{--js-paper:var(--ps-page)}
+[data-app-shell-main-titlebar],[data-app-shell-main-pane],main[data-app-shell-main-surface],[data-thread-scroll-footer],[data-app-shell-page-header]{--js-paper:var(--ps-page);--js-ink:var(--ps-ink)}
 [data-sidebar-navigation-root]{
  --js-lilac:var(--ps-rail);
  --js-lilac-hi:color-mix(in srgb,var(--ps-rail) 43%,var(--ps-page));
@@ -23,7 +22,6 @@
 [data-sidebar-navigation-root] [data-app-action-sidebar-project-row] svg:first-of-type{color:var(--ps-folderink)}
 [data-sidebar-navigation-root] [data-sidebar-destination] svg:first-of-type{color:var(--ps-accent)}
 [data-sidebar-navigation-root] [data-app-action-sidebar-thread-row] svg:first-of-type{color:var(--ps-threadink)}
-/* Position and hit boxes of virtualized rows are untouched. */
 [data-user-message-bubble]:not([data-user-message-has-prompt="false"]){
  --p-solid:var(--ps-mine);--p-edge:var(--ps-myside);--p-text:var(--ps-myink);
  --color-text-user-message:var(--ps-myink)!important; --color-text:var(--ps-myink)!important;

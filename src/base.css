@@ -1,4 +1,3 @@
-/* KittySkin • Base surfaces and contrast fallbacks. */
 @media screen and (forced-colors: none) {
  :root, [data-theme="light"] {
   --js-paper:#fff9f6; --js-rail:#f2edfc; --js-card:#fffeff; --js-ink:#40374e;
@@ -27,7 +26,7 @@
   --js-butter-side:#95764d; --js-butter-depth:#2b1c1587; --js-butter-text:#fff3c2;
   --js-rose-side:#ae6484; --js-rose-depth:#400f297d;
   --js-rim:#ffefd757; --js-sheen:#fffcef27; --js-glow:#ffffff76;
-  --js-groove:#0b051899; --js-groove-lit:#ffffff29; --js-contact:#0b061a73;
+  --js-groove:#211e304d; --js-groove-lit:#fff6ee26; --js-contact:#211e3057;
   --js-blush:#492d43; --js-petal:#5a3a50; --js-piping:#a96688; --js-focus:#f5accd;
   --js-compose-chip:#70435c; --js-compose-text:#ffdceb; --js-send:#f2adca;
   --js-wash:#251e30cc; --js-dot:#efadc62e; --js-stationery:#251e30;
@@ -56,7 +55,7 @@
   background-position:0 0,0 0,0 0,0 0,calc(50% - 238px) 5px!important;
   background-repeat:no-repeat,repeat,repeat,no-repeat,repeat!important;
  }
- /* Sidebar — the illustration is a single small local raster. */
+ /* Sidebar */
  :root,[data-theme="light"] {
   --js-lilac:#e7dcfa; --js-lilac-hi:#f9f1ff; --js-lilac-foot:#ffebf4;
   --js-row-a:#fffaffef; --js-row-b:#efe8ffde; --js-ridge:#beaddc;
@@ -109,7 +108,6 @@
  [data-sidebar-navigation-root] :is([data-app-action-sidebar-thread-row],[data-app-action-sidebar-project-row]) :is([data-sidebar-cycle-item],[data-sidebar-destination]) {
   background:transparent!important;box-shadow:none!important;color:inherit!important;
  }
- /* A non-interactive flex item below the controls, with no overlay or animation. */
  @media (min-height:520px) {
   [data-sidebar-navigation-root]:not([data-sidebar-collapsed="true"])::after {
    content:""; display:block; pointer-events:none; user-select:none;
@@ -127,7 +125,7 @@
     radial-gradient(circle at 84% 66%,var(--js-pearl),var(--js-orb) 4px,transparent 5px);
   }
  }
- /* Translucent enamel in a recessed seat. Avoid extra compositing layers. */
+ /* Messages */
  [data-user-message-bubble]:not([data-user-message-has-prompt="false"]),
  [data-local-conversation-final-assistant="true"]:not(:empty) {
   background:

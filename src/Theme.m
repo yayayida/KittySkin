@@ -4,7 +4,7 @@ static NSString *readAsset(NSString *dir,NSString *file){
 }
 static NSString *makeCSS(NSString *dir,NSDictionary *c,NSDictionary *pair) {
     if(!validPalettes(c,pair))return nil;
-    NSString *base=readAsset(dir,@"base.css"),*coat=readAsset(dir,@"pearl.css");
+    NSString *base=readAsset(dir,@"base.css"),*coat=readAsset(dir,@"bubbles.css");
     if(!base.length||!coat.length)return nil;
     NSMutableString *css=[NSMutableString stringWithString:@":root{"];
     for(NSString *key in @[@"kitty",@"bunny"]){
@@ -32,7 +32,7 @@ static NSString *makeCSS(NSString *dir,NSDictionary *c,NSDictionary *pair) {
     NSArray *parts=[coat componentsSeparatedByString:@"/*::"];
     if(parts.count!=5)return nil;
     [css appendString:parts[0]];
-    // Only scope a section when the two appearances disagree on its switch.
+    // Scope only switches that differ by appearance.
     for(int i=1;i<5;i++){
         BOOL light=[pair[@"light"][Faces+i-1] boolValue];
         BOOL dark=[pair[@"dark"][Faces+i-1] boolValue];

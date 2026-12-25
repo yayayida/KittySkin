@@ -90,13 +90,22 @@ input[type=range]{width:100%;margin:2px 0;display:block}input[type=checkbox]{wid
 <script>
 const kit=CONFIG, el=id=>document.getElementById(id);
 const defaults={light:kit.defaults,dark:kit.darkDefaults};
-const palettes={light:defaults.light.slice(),dark:defaults.dark.slice()};
-let mode='light',values=palettes[mode];
+function preset(i,appearance){
+ const t=kit.themes[i];
+ return [i,t.mine,t.bot,...defaults[appearance].slice(3)];
+}
+const profiles=kit.themes.map((_,i)=>({light:preset(i,'light'),dark:preset(i,'dark')}));
+const systemMode=matchMedia('(prefers-color-scheme: dark)');
+let mode=systemMode.matches?'dark':'light',selected=kit.defaults[0],values=profiles[selected][mode];
+function show(i,appearance){
+ selected=i;mode=appearance;values=profiles[selected][mode];refresh()
+}
+systemMode.addEventListener('change',e=>show(selected,e.matches?'dark':'light'));
 const choices=document.querySelector('.choices');
 for(const [i,t] of kit.themes.entries()){
  const b=document.createElement('button');
  b.innerHTML='<span class="beads" aria-hidden="true">'+[t.light.rail,kit.colors[t.mine].light.fill,kit.colors[t.bot].light.fill].map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span>'+t.name;
- b.onclick=()=>{values.splice(0,3,i,t.mine,t.bot);refresh()};choices.appendChild(b)
+ b.onclick=()=>show(i,mode);choices.appendChild(b)
 }
 for(let i=1;i<11;i++){
  const input=el('v'+i);
@@ -121,8 +130,8 @@ function refresh(){
  Array.from(choices.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===theme)));
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
 }
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;values=palettes[mode];refresh()});
-el('reset').onclick=()=>{values=palettes[mode]=defaults[mode].slice();refresh()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>show(selected,b.dataset.mode));
+el('reset').onclick=()=>{values=profiles[selected][mode]=preset(selected,mode);refresh()};
 el('more').onclick=()=>{el('long').hidden=!el('long').hidden;el('more').textContent=el('long').hidden?'查看长文与代码':'收起长文与代码';el('more').setAttribute('aria-pressed',String(!el('long').hidden));if(!el('long').hidden)el('long').scrollIntoView({block:'nearest'})};
 const toggle=document.querySelector('[data-turn-disclosure-button]');
 toggle.onclick=()=>{el('steps').hidden=!el('steps').hidden;toggle.setAttribute('aria-expanded',String(!el('steps').hidden));toggle.querySelector('span').textContent=el('steps').hidden?'⌄':'⌃'};
