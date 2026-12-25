@@ -2,11 +2,11 @@
 <html lang="zh-CN" data-theme="light">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-<title>KittySkin</title>
+<title>🎀 KittySkin</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:0 3.5vw 28px;background:linear-gradient(150deg,var(--ps-card),var(--ps-rail));color:var(--ps-ink);font:14px/1.55 "Resource Han Rounded CN","PingFang SC",system-ui,sans-serif;min-height:100vh}
 .wrapper{max-width:1210px;margin:auto}header,.bar,.row,.top,nav,.control,.brand,.actions,.buttons,.modes,.choices{display:flex;align-items:center;gap:10px}
-nav,header,.bar,.top,.control{justify-content:space-between}nav{padding:20px 0 15px}.brand b{font-size:21px;letter-spacing:1px}.brand img{width:36px}
+nav,header,.bar,.top,.control{justify-content:space-between}nav{padding:20px 0 15px}.brand b{font-size:21px;letter-spacing:1px}
 button,input,select{font:inherit;color:inherit;accent-color:var(--ps-accent);cursor:pointer}button,select{border:0;background:none;border-radius:12px;padding:6px 11px}button:hover{background:var(--ps-rail)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ps-accent);outline-offset:2px}
 .choices{margin-bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -41,12 +41,12 @@ footer{padding:9px 5% 20px}[data-composer-layout]{padding:12px 17px}textarea{fon
 input[type=range]{width:100%;margin:2px 0;display:block}input[type=checkbox]{width:17px;height:17px;margin:0}
 #reset{color:var(--ps-accent);padding:4px;font-size:12px}#more{background:var(--ps-pad);width:100%;margin-top:16px;color:var(--ps-accent)}
 @media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}.studio{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.studio hr{display:none}.control,.studio small,#more{grid-column:1/-1}}
-@media(max-width:720px){.shell{display:block}aside{display:none}.choices{gap:6px}.choices button{flex-direction:column;gap:4px;font-size:12px;border-radius:12px}.brand b{font-size:17px}.brand img{width:27px}.brand{gap:4px}nav{gap:3px}.modes button{padding:6px 8px}.studio{gap:6px 10px}.thread-scroll-container{font-size:15px}.studio select{max-width:100%}.studio label:has(select){display:grid;gap:4px}.beads i{width:15px;height:15px}.beads{padding-right:4px}}
-@media(max-width:390px){.choices{grid-template-columns:repeat(3,1fr)}.studio{grid-template-columns:1fr}.brand img{display:none}}
+@media(max-width:720px){.shell{display:block}aside{display:none}.choices{gap:6px}.choices button{flex-direction:column;gap:4px;font-size:12px;border-radius:12px}.brand b{font-size:17px}.brand{gap:4px}nav{gap:3px}.modes button{padding:6px 8px}.studio{gap:6px 10px}.thread-scroll-container{font-size:15px}.studio select{max-width:100%}.studio label:has(select){display:grid;gap:4px}.beads i{width:15px;height:15px}.beads{padding-right:4px}}
+@media(max-width:390px){.choices{grid-template-columns:repeat(3,1fr)}.studio{grid-template-columns:1fr}}
 </style>
 <style id="skin"></style>
 <div class="wrapper">
-<nav><div class="brand"><img src="KITTY_URI" alt=""><b>KittySkin</b></div>
+<nav><div class="brand"><b>🎀 KittySkin</b></div>
 <div class="modes"><button data-mode="light" aria-pressed="true">浅色</button><button data-mode="dark" aria-pressed="false">深色</button></div></nav>
 <div class="choices" aria-label="主题"></div>
 <div class="layout">
@@ -73,7 +73,7 @@ input[type=range]{width:100%;margin:2px 0;display:block}input[type=checkbox]{wid
 <div data-local-conversation-final-assistant="true">「海盐奶霜」和「蓝莓汽水」。一颗留给晚霞，一颗留给浪花。</div>
 <div data-local-conversation-final-assistant="true" id="long" hidden><p>给三枚贝壳做一页小小的收藏册吧。</p><p>第一行写下日期和海滩的名字，再按捡到的顺序把它们画下来。</p><p>最后，在旁边留一格，记录你看到的颜色。</p><pre><code><span>const</span> shell = <b>'月光糖'</b></code></pre></div>
 </div>
-<footer><div data-composer-layout data-composer-radius-variant="default" data-composer-surface-variant="default"><textarea rows="1" placeholder="写点什么，试试输入框柔光…" aria-label="输入框试写"></textarea><div class="bar"><div class="actions">@plus@<span data-composer-model-picker>Codex ﹀</span></div><div class="actions">@mic@<div class="send">@up@</div></div></div></div></footer>
+<footer><div data-composer-layout data-composer-radius-variant="default" data-composer-surface-variant="default"><textarea rows="1" placeholder="写点什么吧…" aria-label="输入框试写"></textarea><div class="bar"><div class="actions">@plus@<span data-composer-model-picker>Codex ﹀</span></div><div class="actions">@mic@<div class="send">@up@</div></div></div></div></footer>
 </main></div>
 <section class="studio">
 <div class="control"><h2>外观设置</h2><button id="reset">恢复默认</button></div>
@@ -85,7 +85,7 @@ input[type=range]{width:100%;margin:2px 0;display:block}input[type=checkbox]{wid
 <label>对话头像<input type="checkbox" id="v7"></label><label>进度气泡<input type="checkbox" id="v8"></label>
 <label>长文易读<input type="checkbox" id="v9"></label><label>按压效果<input type="checkbox" id="v10"></label>
 <button id="more" aria-pressed="false">查看长文与代码</button><hr>
-<small>在 KittySkin 启动器里保存配色，即可用于聊天。</small>
+<small>喜欢这组？去启动器里保存吧。</small>
 </section></div></div>
 <script>
 const kit=CONFIG, el=id=>document.getElementById(id);

@@ -19,7 +19,7 @@ static int run(NSString *file,NSArray *args) {
     [t waitUntilExit];return t.terminationStatus;
 }
 static void notice(NSString *message){
-    NSString *s=[NSString stringWithFormat:@"display dialog \"%@\" with title \"KittySkin\" buttons {\"知道了\"} default button 1",message];
+    NSString *s=[NSString stringWithFormat:@"display dialog \"%@\" with title \"🎀 KittySkin\" buttons {\"知道了\"} default button 1",message];
     run(@"/usr/bin/osascript",@[@"-e",s]);
 }
 static BOOL verified(void){
@@ -116,7 +116,7 @@ static void listenForWindows(int fd,pid_t pid){
         if(ready<0&&errno==EINTR)continue;
         if(!ready){
             warned=YES;
-            if(kill(pid,0)==0)notice(@"尚未确认主题加载。请打开 Codex 聊天查看，若仍是原样，请保存草稿后按 ⌘Q，再正常打开 ChatGPT。");
+            if(kill(pid,0)==0)notice(@"若主题未生效，请保存草稿，按 ⌘Q 退出后打开原版。");
             continue;
         }
         if(ready<0)break;
@@ -175,7 +175,7 @@ int main(int argc,char **argv){@autoreleasepool{
         printf("verified=%d running=%d presets=%lu\n",valid,status==0,(unsigned long)[catalog[@"themes"] count]);
         return valid&&status>=0&&makeCSS(dir,catalog,catalog[@"defaults"])?0:1;
     }
-    if(!valid){notice(@"请检查 ChatGPT.app 的安装位置、签名与 KittySkin 资源文件。本次未启动。");return 1;}
+    if(!valid){notice(@"请检查 ChatGPT.app 的位置、签名和 KittySkin 资源。");return 1;}
     if(status<0){notice(@"无法确认 ChatGPT 是否已退出，本次未启动。");return 1;}
     NSString *pair=selection(dir,status==0);
     if(!pair){notice(@"设置面板未能打开，当前会话没有改动。");return 1;}
@@ -190,7 +190,7 @@ int main(int argc,char **argv){@autoreleasepool{
     signal(SIGPIPE,SIG_IGN);
     listenForWindows(fd,pid);
     int code=0;
-    if(!applied && waitpid(pid,&code,WNOHANG)==0)notice(@"这个版本没有连接到主题管道。请保存草稿后退出，再正常打开 ChatGPT。");
+    if(!applied && waitpid(pid,&code,WNOHANG)==0)notice(@"主题连接失败，请保存草稿后重启原版。");
     while(waitpid(pid,&code,0)<0 && errno==EINTR){}
     return 0;
 }}

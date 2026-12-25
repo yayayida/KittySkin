@@ -1,72 +1,29 @@
-# KittySkin
+# 🎀 KittySkin
 
-一套给 macOS 桌面端 Codex 聊天用的非官方皮肤。五款主题共用一个启动器，跟随应用切换浅色和深色。默认使用「蓝莓酸奶」，晴空蓝消息搭配香芋紫回复。侧栏有抱着星星的 Hello Kitty。
+给 Mac 上的 Codex 换一套软乎乎的聊天气泡。
 
-![蓝莓酸奶浅色预览，展开淡紫色进度气泡](docs/pearl.png)
+## 预览
 
-## 先试颜色
+| 主题 | 浅色 | 深色 |
+| :--- | :---: | :---: |
+| 🫐 蓝莓酸奶（默认） | ![蓝莓酸奶](docs/blueberry.png) | ![蓝莓酸奶深色](docs/blueberry-dark.png) |
+| 🍑 蜜桃苏打 | ![蜜桃苏打](docs/peach.png) | ![蜜桃苏打深色](docs/peach-dark.png) |
+| 🍵 抹茶牛奶 | ![抹茶牛奶](docs/matcha.png) | ![抹茶牛奶深色](docs/matcha-dark.png) |
+| 🍓 草莓牛乳 | ![草莓牛乳](docs/strawberry.png) | ![草莓牛乳深色](docs/strawberry-dark.png) |
+| 🧸 焦糖小熊 | ![焦糖小熊](docs/caramel.png) | ![焦糖小熊深色](docs/caramel-dark.png) |
 
-下载仓库后，双击根目录的 **preview.html** 就能离线试色。点「已思考 3 秒」可以展开进度示例，点「查看长文与代码」可以试读长回复。对话内容是虚构的，试色页里的选择只在当前页面有效。
+[下载源码](https://github.com/yayayida/KittySkin/archive/refs/heads/main.zip)，解压后打开 `preview.html` 试色。
 
-| 主题 | 我的消息 | 助手回复 |
-| --- | --- | --- |
-| 蜜桃苏打 | 蜜桃粉 | 奶油黄 |
-| 蓝莓酸奶 | 晴空蓝 | 香芋紫 |
-| 抹茶牛奶 | 薄荷绿 | 奶白色 |
-| 草莓牛乳 | 蜜桃粉 | 奶白色 |
-| 焦糖小熊 | 榛果棕 | 奶油黄 |
+## 使用
 
-<details>
-<summary>看看焦糖小熊的榛果棕和奶油黄</summary>
+需要 Apple 命令行工具和位于 `/Applications` 的 ChatGPT.app。
 
-![焦糖小熊浅色预览](docs/caramel.png)
-</details>
+1. 在项目目录运行 `./build.command`。
+2. 保存草稿，按 ⌘Q 退出 ChatGPT。
+3. 打开 `build/KittySkin.app`，选好颜色，点「保存并启动」。
 
-<details>
-<summary>看看草莓牛乳的深色外观</summary>
+想换回原版？退出后直接打开 ChatGPT 即可。
 
-![草莓牛乳深色预览](docs/strawberry.png)
-</details>
+非官方皮肤，通过本地调试管道加载样式。请只运行可信源码，使用时别强退 KittySkin。应用更新后可能失效。
 
-## 在 Mac 上使用
-
-适配目标是安装在 `/Applications/ChatGPT.app`、标识符为 `com.openai.codex` 的桌面应用。参照版本为 26.1218.51550。启动器会校验应用签名和路径，其他版本可能不兼容。已检查本地构建、签名、设置面板和模拟页面，KittySkin 尚未在真实聊天中做完整启动测试。
-
-1. 安装 Apple 命令行工具。已装过可跳过，否则在终端运行 `xcode-select --install`。
-2. 检查源码后，在终端运行下列命令。本机构建使用临时签名，无需安装额外的运行时。
-
-   ```sh
-   git clone https://github.com/yayayida/peach-soda-codex.git
-   cd peach-soda-codex
-   ./build.command
-   open build
-   ```
-
-3. 等待当前任务结束，保存草稿，按 **⌘Q** 完全退出 ChatGPT。
-4. 双击 **KittySkin.app**，先选主题，再调两种气泡颜色，点 **保存并启动**。面板会记住上次的选择。ChatGPT 已在运行时只能保存设置，重启后才生效。
-5. **恢复原版** 时，按 ⌘Q 退出，再直接打开 ChatGPT 即可。要改配色，下次退出后重新打开 KittySkin。
-
-## 外观设置
-
-点「恢复默认」即可回到蓝莓酸奶，气泡不透明度 61%、背景浓度 48%、圆角 32 px、珍珠光泽 7%。对话头像、进度气泡、长文易读和按压效果全部开启。
-
-- 每次换主题都会载入这一款的两种默认气泡色。两边各有八色可选。
-- 可调气泡不透明度、背景浓度、圆角和珍珠光泽。喜欢素一点的界面，可以把背景浓度和光泽降到零。
-- 「进度气泡」装饰应用本来就显示的状态与进度文字。「长文易读」对多段回复、列表、表格和代码等内容降低珠光并放宽行距。对话头像和按压反馈也能单独关闭。
-- 字体沿用桌面端的外观设置。试色页优先使用本机已有的资源圆体。仓库不安装字体。
-
-## 运行方式与限制
-
-启动器通过非官方的 Electron 调试管道，为指定应用的本地主窗口加载 CSS。调试接口权限较高，请只运行自己信任的源码构建。启动器不开放网络调试端口，不改写官方应用包，不读取聊天正文。配色保存在本机。
-
-面板关闭后，辅助进程 KittySkin 等待窗口事件。请正常退出 ChatGPT，强制结束辅助进程可能令应用退出。避免同时运行多个皮肤工具。若签名检查失败、升级后样式缺失或显示异常，请直接使用原版，无需关闭系统安全功能。
-
-珠光和磨砂质感由静态渐变、半透明底色和阴影绘制，不做实时背景模糊。小兔和贴纸使用本地 WebP。实际内存增量尚未测量。
-
-## 参与改进
-
-- 在 [themes.json](src/themes.json) 中维护所有主题。新增主题时追加到 `themes` 末尾，填好深浅两组色值和默认气泡颜色索引，并把 `max[0]` 设为最后一个主题的索引。保留原顺序能让旧设置继续对应原来的配色。
-- [base.css](src/base.css) 和 [pearl.css](src/pearl.css) 由启动器与离线预览共用。改动后在项目根目录运行 `python3 preview/render.py` 更新预览。
-- 运行 `./tests/run.sh` 构建并检查主题组合、开关、参数范围和页面匹配。运行 `build/KittySkin.app/Contents/MacOS/KittySkin --check` 可检查目标应用和资源，不会启动聊天。
-
-代码采用 [MIT 许可](LICENSE)。Hello Kitty 角色及相关标识归 Sanrio 所有，图片和角色不在代码许可范围内。项目与 OpenAI、Sanrio 无隶属或赞助关系。详见[素材说明与致谢](NOTICE.md)。
+[使用说明](docs/guide.md) · [MIT 代码许可](LICENSE) · [素材与致谢](NOTICE.md)
