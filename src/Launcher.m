@@ -173,15 +173,15 @@ int main(int argc,char **argv){@autoreleasepool{
     int status=running();
     if(check){
         printf("verified=%d running=%d presets=%lu\n",valid,status==0,(unsigned long)[catalog[@"themes"] count]);
-        return valid&&status>=0&&makeCSS(dir,catalog,catalog[@"defaults"])?0:1;
+        return valid&&status>=0&&makeCSS(dir,catalog,defaultPalettes(catalog))?0:1;
     }
     if(!valid){notice(@"请检查 ChatGPT.app 的位置、签名和 KittySkin 资源。");return 1;}
     if(status<0){notice(@"无法确认 ChatGPT 是否已退出，本次未启动。");return 1;}
     NSString *pair=selection(dir,status==0);
     if(!pair){notice(@"设置面板未能打开，当前会话没有改动。");return 1;}
     if(status==0||!pair.length)return 0;
-    NSArray *v=[NSJSONSerialization JSONObjectWithData:[pair dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
-    NSString *css=makeCSS(dir,catalog,v);
+    NSDictionary *palettes=[NSJSONSerialization JSONObjectWithData:[pair dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
+    NSString *css=makeCSS(dir,catalog,palettes);
     if(!css){notice(@"无法载入主题。请重新构建 KittySkin。");return 1;}
     if(running()!=1){notice(@"设置已保存。请完全退出 ChatGPT 后重新使用 KittySkin。");return 0;}
     source=payload(css);

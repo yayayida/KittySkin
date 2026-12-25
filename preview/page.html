@@ -89,7 +89,9 @@ input[type=range]{width:100%;margin:2px 0;display:block}input[type=checkbox]{wid
 </section></div></div>
 <script>
 const kit=CONFIG, el=id=>document.getElementById(id);
-let values=kit.defaults.slice(),mode='light';
+const defaults={light:kit.defaults,dark:kit.darkDefaults};
+const palettes={light:defaults.light.slice(),dark:defaults.dark.slice()};
+let mode='light',values=palettes[mode];
 const choices=document.querySelector('.choices');
 for(const [i,t] of kit.themes.entries()){
  const b=document.createElement('button');
@@ -119,8 +121,8 @@ function refresh(){
  Array.from(choices.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===theme)));
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
 }
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;refresh()});
-el('reset').onclick=()=>{values=kit.defaults.slice();refresh()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;values=palettes[mode];refresh()});
+el('reset').onclick=()=>{values=palettes[mode]=defaults[mode].slice();refresh()};
 el('more').onclick=()=>{el('long').hidden=!el('long').hidden;el('more').textContent=el('long').hidden?'查看长文与代码':'收起长文与代码';el('more').setAttribute('aria-pressed',String(!el('long').hidden));if(!el('long').hidden)el('long').scrollIntoView({block:'nearest'})};
 const toggle=document.querySelector('[data-turn-disclosure-button]');
 toggle.onclick=()=>{el('steps').hidden=!el('steps').hidden;toggle.setAttribute('aria-expanded',String(!el('steps').hidden));toggle.querySelector('span').textContent=el('steps').hidden?'⌄':'⌃'};

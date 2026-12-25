@@ -2,8 +2,8 @@
 static NSString *readAsset(NSString *dir,NSString *file){
     return [NSString stringWithContentsOfFile:[dir stringByAppendingPathComponent:file] encoding:NSUTF8StringEncoding error:nil];
 }
-static NSString *makeCSS(NSString *dir,NSDictionary *c,NSArray *v) {
-    if(!validOptions(c,v))return nil;
+static NSString *makeCSS(NSString *dir,NSDictionary *c,NSDictionary *pair) {
+    if(!validPalettes(c,pair))return nil;
     NSString *base=readAsset(dir,@"base.css"),*coat=readAsset(dir,@"pearl.css");
     if(!base.length||!coat.length)return nil;
     NSMutableString *css=[NSMutableString stringWithString:@":root{"];
@@ -15,6 +15,7 @@ static NSString *makeCSS(NSString *dir,NSDictionary *c,NSArray *v) {
     }
     [css appendString:@"}"];
     for(NSString *mode in @[@"light",@"dark"]){
+        NSArray *v=pair[mode];
         BOOL dark=[mode isEqual:@"dark"];
         NSDictionary *user=c[@"colors"][[v[Mine] intValue]][mode],*bot=c[@"colors"][[v[Reply] intValue]][mode];
         NSMutableDictionary *tokens=[c[mode] mutableCopy];
@@ -31,6 +32,16 @@ static NSString *makeCSS(NSString *dir,NSDictionary *c,NSArray *v) {
     NSArray *parts=[coat componentsSeparatedByString:@"/*::"];
     if(parts.count!=5)return nil;
     [css appendString:parts[0]];
-    for(int i=1;i<5;i++)if([v[Faces+i-1] boolValue])[css appendFormat:@"/*::%@",parts[i]];
+    // Only scope a section when the two appearances disagree on its switch.
+    for(int i=1;i<5;i++){
+        BOOL light=[pair[@"light"][Faces+i-1] boolValue];
+        BOOL dark=[pair[@"dark"][Faces+i-1] boolValue];
+        if(!light&&!dark)continue;
+        if(light!=dark)[css appendString:dark
+            ? @"@scope (:root.dark, [data-theme=dark]) to ([data-theme=light]) {"
+            : @"@scope (:root:not(.dark,[data-theme=dark]), [data-theme=light]) to ([data-theme=dark]) {"];
+        [css appendFormat:@"/*::%@",parts[i]];
+        if(light!=dark)[css appendString:@"}"];
+    }
     return css;
 }

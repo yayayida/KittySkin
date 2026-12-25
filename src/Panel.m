@@ -14,11 +14,12 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
 @property(strong) NSDictionary *data;
 @property(strong) NSArray *values;
 @property(strong) NSImage *bunny,*kitty;
+@property BOOL dark;
 @end
 @implementation Sampler
 -(void)drawRect:(NSRect)rect{
     NSArray *v=_values;
-    BOOL dark=[[self.effectiveAppearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua,NSAppearanceNameDarkAqua]] isEqual:NSAppearanceNameDarkAqua];
+    BOOL dark=self.dark;
     NSString *mode=dark?@"dark":@"light";
     NSDictionary *theme=_data[@"themes"][[v[Theme] intValue]][mode];
     NSBezierPath *paper=[NSBezierPath bezierPathWithRoundedRect:self.bounds xRadius:17 yRadius:17];
@@ -52,6 +53,8 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
 @property(strong) NSMutableArray *values,*controls,*labels;
 @property(strong) NSDictionary *data;
 @property(strong) Sampler *sample;
+@property(strong) NSDictionary *palettes;
+@property(strong) NSSegmentedControl *modes;
 @property(strong) NSPanel *window;
 @end
 @implementation Picker
@@ -73,7 +76,15 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
     }
     [self refresh];
 }
--(void)reset:(id)sender{_values=[_data[@"defaults"] mutableCopy];[self refresh];}
+-(void)switchMode:(id)sender{
+    _sample.dark=_modes.selectedSegment==1;
+    _values=_palettes[_sample.dark?@"dark":@"light"];
+    [self refresh];
+}
+-(void)reset:(id)sender{
+    [_values setArray:_data[_sample.dark?@"darkDefaults":@"defaults"]];
+    [self refresh];
+}
 -(void)done:(id)sender{[NSApp stopModalWithCode:NSModalResponseOK];}
 -(void)cancel:(id)sender{[NSApp stopModalWithCode:NSModalResponseCancel];}
 -(void)build:(NSString*)dir running:(BOOL)running {
@@ -82,7 +93,12 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
     _window.title=@"🎀 KittySkin";_window.hidesOnDeactivate=NO;
     NSView *box=_window.contentView;
     label(box,@"外观设置",NSMakeRect(24,482,180,29),20,YES);
-    label(box,@"预览跟随系统深浅色",NSMakeRect(344,487,128,18),12,NO);
+    _modes=[NSSegmentedControl segmentedControlWithLabels:@[@"浅色",@"深色"]
+        trackingMode:NSSegmentSwitchTrackingSelectOne target:self action:@selector(switchMode:)];
+    _modes.frame=NSMakeRect(328,481,140,32);
+    _modes.selectedSegment=[[_window.effectiveAppearance bestMatchFromAppearancesWithNames:
+        @[NSAppearanceNameAqua,NSAppearanceNameDarkAqua]] isEqual:NSAppearanceNameDarkAqua]?1:0;
+    [box addSubview:_modes];
     _sample=[[Sampler alloc]initWithFrame:NSMakeRect(24,360,442,114)];
     _sample.data=_data;
     _sample.kitty=[[NSImage alloc]initWithContentsOfFile:[dir stringByAppendingPathComponent:@"hello-kitty.webp"]];
@@ -116,14 +132,14 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
         ctl.tag=i;ctl.target=self;ctl.action=@selector(edit:);[ctl setAccessibilityLabel:labels[i]];
         [box addSubview:ctl];[_controls addObject:ctl];
     }
-    label(box,running?@"保存后按 ⌘Q 退出 ChatGPT，再打开 KittySkin。":@"先选主题，再调气泡颜色。",NSMakeRect(24,76,452,22),12,NO);
+    label(box,running?@"保存后按 ⌘Q 退出 ChatGPT，再打开 KittySkin。":@"浅色和深色分开保存。",NSMakeRect(24,76,452,22),12,NO);
     NSArray *titles=@[@"恢复默认",@"取消",running?@"保存设置":@"保存并启动"];
     for(int i=0;i<3;i++){
         NSButton *b=[NSButton buttonWithTitle:titles[i] target:self action:i==0?@selector(reset:):i==1?@selector(cancel:):@selector(done:)];
         b.frame=NSMakeRect(i==0?17:i==1?244:338,16,i==2?135:96,38);
         if(i)b.keyEquivalent=i==1?@"\033":@"\r";[box addSubview:b];
     }
-    [self refresh];[_window center];
+    [self switchMode:nil];[_window center];
 }
 @end
 int main(int argc,char **argv){@autoreleasepool{
@@ -132,13 +148,23 @@ int main(int argc,char **argv){@autoreleasepool{
     [NSApplication sharedApplication];[NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];[NSApp finishLaunching];
     Picker *p=[Picker new];p.data=loadCatalog(dir);if(!p.data)return 2;
     NSUserDefaults *prefs=[[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin"];
-    NSArray *v=[prefs arrayForKey:@"palette-v2"];
-    p.values=[(validOptions(p.data,v)?v:p.data[@"defaults"]) mutableCopy];
+    NSDictionary *saved=[prefs dictionaryForKey:@"palettes-v3"];
+    if(!validPalettes(p.data,saved)){
+        NSArray *legacy=[prefs arrayForKey:@"palette-v2"];
+        saved=validOptions(p.data,legacy)?@{@"light":legacy,@"dark":p.data[@"darkDefaults"]}:defaultPalettes(p.data);
+    }
+    p.palettes=@{@"light":[saved[@"light"] mutableCopy],@"dark":[saved[@"dark"] mutableCopy]};
     [p build:dir running:!strcmp(argv[2],"open")];
 #ifdef SNAPSHOT
-    [p reset:nil];
+    p.modes.selectedSegment=0;[p switchMode:nil];[p reset:nil];
     for(int i=0;i<[p.data[@"themes"] count];i++){NSPopUpButton *menu=p.controls[0];[menu selectItemAtIndex:i];[p edit:menu];if(!validOptions(p.data,p.values))return 4;}
     if([p.controls[0] indexOfSelectedItem]==4 && [p.controls[Reply] indexOfSelectedItem]!=1)return 8;
+    NSArray *lightBefore=[p.values copy];
+    p.modes.selectedSegment=1;[p switchMode:nil];[p reset:nil];
+    if(!p.sample.dark||![p.values isEqual:p.data[@"darkDefaults"]])return 9;
+    if([p.controls[Opacity] intValue]!=100||[p.controls[Shine] intValue]!=65)return 10;
+    p.modes.selectedSegment=0;[p switchMode:nil];
+    if(![p.values isEqual:lightBefore])return 11;
     [p reset:nil];
     if(![p.values isEqual:p.data[@"defaults"]]||![p.window.title isEqual:@"🎀 KittySkin"])return 6;
     for(int i=0;i<OptionCount;i++){
@@ -153,9 +179,9 @@ int main(int argc,char **argv){@autoreleasepool{
 #else
     [NSApp activateIgnoringOtherApps:YES];
     if([NSApp runModalForWindow:p.window]!=NSModalResponseOK)return 0;
-    if(!validOptions(p.data,p.values))return 3;
-    [prefs setObject:p.values forKey:@"palette-v2"];[prefs synchronize];
-    NSData *result=[NSJSONSerialization dataWithJSONObject:p.values options:0 error:nil];
+    if(!validPalettes(p.data,p.palettes))return 3;
+    [prefs setObject:p.palettes forKey:@"palettes-v3"];[prefs synchronize];
+    NSData *result=[NSJSONSerialization dataWithJSONObject:p.palettes options:0 error:nil];
     fwrite(result.bytes,1,result.length,stdout);return 0;
 #endif
 }}
