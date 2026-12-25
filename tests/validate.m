@@ -1,9 +1,16 @@
 #define KITTYSKIN_TEST 1
 #import "../src/Launcher.m"
+#import "../src/Entry.m"
 #include <assert.h>
 int main(int argc,char **argv){@autoreleasepool{
     NSString *dir=@"build/KittySkin.app/Contents/Resources";
     NSDictionary *c=loadCatalog(dir);
+    assert(actionFor(launchMode(@[],0),NO)==Start);
+    assert(actionFor(launchMode(@[],0),YES)==Focus);
+    assert(actionFor(launchMode(@[],kCGEventFlagMaskAlternate),NO)==Configure);
+    assert(actionFor(launchMode(@[],kCGEventFlagMaskAlternate),YES)==Configure);
+    assert(actionFor(launchMode(@[@"--settings"],0),NO)==Configure);
+    assert(actionFor(launchMode(@[@"--check"],kCGEventFlagMaskAlternate),YES)==Check);
     assert(c&&validOptions(c,c[@"defaults"]));
     NSArray *defaults=@[@3,@0,@6,@61,@48,@32,@7,@1,@1,@1,@1];
     assert([defaults isEqual:c[@"defaults"]]);
@@ -62,6 +69,10 @@ int main(int argc,char **argv){@autoreleasepool{
     NSArray *profiles=loadProfiles(c,nil,nil);
     profiles[2][@"light"][Shine]=@44;
     NSDictionary *saved=@{@"2":profiles[2]};
+    NSUserDefaults *prefs=[[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin.tests"];
+    assert([lastPalette(c,prefs) isEqual:pair]);
+    [prefs registerDefaults:@{@"profiles-v4":@{@"selected":@2,@"2":profiles[2]}}];
+    assert([lastPalette(c,prefs) isEqual:profiles[2]]);
     NSArray *reloaded=loadProfiles(c,saved,nil);
     assert([reloaded[2][@"light"][Shine] intValue]==44);
     assert([reloaded[2][@"dark"][Shine] intValue]==65);

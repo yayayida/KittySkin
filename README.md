@@ -22,7 +22,9 @@ Hello Kitty来和你聊天咯 嘻嘻 ꉂ • ༚ • ིྀต੭🎀
 
 1. 打开 DMG，把 KittySkin 拖到「应用程序」。
 2. 保存草稿，按 ⌘Q 退出 ChatGPT。
-3. 打开 KittySkin，选好颜色，点「保存并启动」。
+3. 把 KittySkin 拖到程序坞。单击直接打开聊天，自动沿用上次的配色。
+
+**想换色？** 按住 ⌥ Option 再点 KittySkin，直到调色面板出现。ChatGPT 已打开时，改动在下次启动时生效。
 
 仅支持 M 系列 Mac，需 macOS 13 及以上和兼容的 `/Applications/ChatGPT.app`。非官方皮肤，应用更新后可能失效。退出后直接打开 ChatGPT 即可恢复原版。
 

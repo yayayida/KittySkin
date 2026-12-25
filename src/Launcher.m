@@ -154,7 +154,7 @@ static pid_t launch(int *readFD){
 }
 static NSString *selection(NSString *dir, BOOL isOpen) {
     NSTask *panel=[NSTask new];NSPipe *reply=[NSPipe pipe];
-    panel.executableURL=[NSURL fileURLWithPath:[NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"Contents/Helpers/PalettePicker"]];
+    panel.executableURL=[NSURL fileURLWithPath:[dir.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Helpers/PalettePicker"]];
     panel.arguments=@[dir,isOpen?@"open":@"closed"];panel.standardOutput=reply;
     if(![panel launchAndReturnError:nil])return nil;
     [panel waitUntilExit];if(panel.terminationStatus)return nil;
@@ -162,26 +162,51 @@ static NSString *selection(NSString *dir, BOOL isOpen) {
 }
 
 #import "Theme.m"
+typedef enum { Check, Configure, Focus, Start } Action;
+static Action actionFor(NSString *mode,BOOL open){
+    if([mode isEqual:@"--check"])return Check;
+    if([mode isEqual:@"--settings"])return Configure;
+    return open?Focus:Start;
+}
+static NSDictionary *lastPalette(NSDictionary *catalog,NSUserDefaults *prefs){
+    NSUInteger index;
+    NSArray *profiles=readProfiles(catalog,prefs,&index);
+    return index<profiles.count?profiles[index]:nil;
+}
 #ifndef KITTYSKIN_TEST
 int main(int argc,char **argv){@autoreleasepool{
-    BOOL check=argc==2&&strcmp(argv[1],"--check")==0;
-    NSString *dir=NSBundle.mainBundle.resourcePath;
+    if(argc!=2)return 2;
+    NSString *mode=[NSString stringWithUTF8String:argv[1]];
+    char path[PROC_PIDPATHINFO_MAXSIZE];
+    if(proc_pidpath(getpid(),path,sizeof path)<=0)return 1;
+    NSString *helper=[NSString stringWithUTF8String:path];
+    NSString *dir=[helper.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Resources"];
     NSDictionary *catalog=loadCatalog(dir);
     BOOL valid=catalog && verified();
     int status=running();
-    if(check){
-        printf("verified=%d running=%d presets=%lu\n",valid,status==0,(unsigned long)[catalog[@"themes"] count]);
-        return valid&&status>=0&&makeCSS(dir,catalog,defaultPalettes(catalog))?0:1;
+    Action action=actionFor(mode,status==0);
+    if(action==Check){
+        NSDictionary *pair=valid?lastPalette(catalog,preferences()):nil;
+        printf("verified=%d running=%d presets=%lu selected=%ld\n",valid,status==0,(unsigned long)[catalog[@"themes"] count],(long)[pair[@"light"][Theme] integerValue]);
+        return valid&&status>=0&&makeCSS(dir,catalog,pair)?0:1;
     }
     if(!valid){notice(@"请检查 ChatGPT.app 的位置、签名和 KittySkin 资源。");return 1;}
     if(status<0){notice(@"无法确认 ChatGPT 是否已退出，本次未启动。");return 1;}
-    NSString *pair=selection(dir,status==0);
-    if(!pair){notice(@"设置面板未能打开，当前会话没有改动。");return 1;}
-    if(status==0||!pair.length)return 0;
-    NSDictionary *palettes=[NSJSONSerialization JSONObjectWithData:[pair dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
+    if(action==Focus)return run(@"/usr/bin/open",@[app]);
+    NSDictionary *palettes=nil;
+    if(action==Configure){
+        NSString *pair=selection(dir,status==0);
+        if(!pair){notice(@"设置面板未能打开。");return 1;}
+        if(status==0||!pair.length)return 0;
+        palettes=[NSJSONSerialization JSONObjectWithData:[pair dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
+    }else{
+        palettes=lastPalette(catalog,preferences());
+    }
     NSString *css=makeCSS(dir,catalog,palettes);
-    if(!css){notice(@"无法载入主题。请重新构建 KittySkin。");return 1;}
-    if(running()!=1){notice(@"设置已保存。请完全退出 ChatGPT 后重新使用 KittySkin。");return 0;}
+    if(!css){notice(@"无法载入主题，请重新安装 KittySkin。");return 1;}
+    status=running();
+    if(status==0)return run(@"/usr/bin/open",@[app]);
+    if(status<0)return 1;
     source=payload(css);
     int fd=-1;pid_t pid=launch(&fd);
     if(pid<1){notice(@"启动失败，请从「应用程序」正常打开 ChatGPT。");return 1;}

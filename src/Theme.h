@@ -59,3 +59,18 @@ static inline NSMutableArray *loadProfiles(NSDictionary *c, NSDictionary *saved,
     }
     return profiles;
 }
+
+static inline NSUserDefaults *preferences(void){
+    return [[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin"];
+}
+static inline NSArray *readProfiles(NSDictionary *catalog,NSUserDefaults *prefs,NSUInteger *index){
+    NSDictionary *saved=[prefs dictionaryForKey:@"profiles-v4"];
+    NSDictionary *legacy=[prefs dictionaryForKey:@"palettes-v3"];
+    NSArray *v2=[prefs arrayForKey:@"palette-v2"];
+    if(!legacy&&validOptions(catalog,v2))legacy=@{@"light":v2};
+    NSArray *profiles=loadProfiles(catalog,saved,saved?nil:legacy);
+    NSNumber *last=saved[@"selected"];
+    BOOL valid=[last isKindOfClass:NSNumber.class]&&last.unsignedIntegerValue<profiles.count;
+    *index=valid?last.unsignedIntegerValue:[catalog[@"defaults"][Theme] unsignedIntegerValue];
+    return profiles;
+}

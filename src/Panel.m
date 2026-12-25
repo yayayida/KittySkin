@@ -150,15 +150,10 @@ int main(int argc,char **argv){@autoreleasepool{
     NSString *dir=[NSString stringWithUTF8String:argv[1]];
     [NSApplication sharedApplication];[NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];[NSApp finishLaunching];
     Picker *p=[Picker new];p.data=loadCatalog(dir);if(!p.data)return 2;
-    NSUserDefaults *prefs=[[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin"];
-    NSDictionary *saved=[prefs dictionaryForKey:@"profiles-v4"];
-    NSDictionary *legacy=[prefs dictionaryForKey:@"palettes-v3"];
-    NSArray *v2=[prefs arrayForKey:@"palette-v2"];
-    if(!legacy && validOptions(p.data,v2))legacy=@{@"light":v2};
-    p.profiles=loadProfiles(p.data,saved,saved?nil:legacy);
-    NSNumber *last=saved[@"selected"];
-    p.selected=([last isKindOfClass:NSNumber.class]&&last.unsignedIntegerValue<p.profiles.count)
-        ?last.unsignedIntegerValue:[p.data[@"defaults"][Theme] unsignedIntegerValue];
+    NSUserDefaults *prefs=preferences();
+    NSUInteger selected;
+    p.profiles=readProfiles(p.data,prefs,&selected);
+    p.selected=selected;
     [p build:dir running:!strcmp(argv[2],"open")];
 #ifdef SNAPSHOT
     if(![p.window.title isEqual:@"🎀 KittySkin"])return 6;
