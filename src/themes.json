@@ -16,15 +16,15 @@
         "trim": "#ed99ba"
       },
       "dark": {
-        "page": "#523f3c",
-        "rail": "#805951",
-        "card": "#694f49",
-        "ridge": "#bd8878",
-        "folder": "#796059",
-        "ink": "#fff7ee",
-        "accent": "#ffe5d1",
-        "pad": "#87584c",
-        "trim": "#ffc1a0"
+        "page": "#613f46",
+        "rail": "#945662",
+        "card": "#79505a",
+        "ridge": "#e59096",
+        "folder": "#895d63",
+        "ink": "#fff8f6",
+        "accent": "#ffebe5",
+        "pad": "#98515d",
+        "trim": "#ffb3aa"
       }
     },
     {
