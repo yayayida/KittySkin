@@ -26,6 +26,12 @@ Hello Kitty来和你聊天咯 嘻嘻 ꉂ • ༚ • ིྀต੭🎀
 
 仅支持 M 系列 Mac，需 macOS 13 及以上和兼容的 `/Applications/ChatGPT.app`。非官方皮肤，应用更新后可能失效。退出后直接打开 ChatGPT 即可恢复原版。
 
-安装包未使用 Developer ID 签名，未经 Apple 公证。首次打开可能被拦截，请参阅 [Apple 说明](https://support.apple.com/zh-cn/102445)。
+### 首次打开被拦截？
+
+KittySkin 未使用 Developer ID 签名，未经 Apple 公证。
+
+若仅提示无法验证开发者或无法检查恶意软件，确认来源可信、文件未被篡改后，前往 **系统设置 → 隐私与安全性**，找到 KittySkin，点 **仍要打开**，再点 **打开**。
+
+若提示已损坏、会损坏电脑或检测到恶意软件，请勿打开。[Apple 说明](https://support.apple.com/zh-cn/102445)
 
 [使用说明](docs/guide.md) · [MIT 代码许可](LICENSE) · [素材与致谢](NOTICE.md)
