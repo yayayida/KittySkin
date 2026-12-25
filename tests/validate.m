@@ -4,6 +4,9 @@
 #include <assert.h>
 int main(int argc,char **argv){@autoreleasepool{
     NSString *dir=@"build/KittySkin.app/Contents/Resources";
+    NSDictionary *info=[NSDictionary dictionaryWithContentsOfFile:[dir.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Info.plist"]];
+    NSString *usage=info[@"NSMicrophoneUsageDescription"];
+    assert([usage isKindOfClass:NSString.class] && usage.length>0);
     NSDictionary *c=loadCatalog(dir);
     assert(actionFor(launchMode(@[],0),NO)==Start);
     assert(actionFor(launchMode(@[],0),YES)==Focus);

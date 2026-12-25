@@ -61,7 +61,9 @@ static inline NSMutableArray *loadProfiles(NSDictionary *c, NSDictionary *saved,
 }
 
 static inline NSUserDefaults *preferences(void){
-    return [[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin"];
+    NSString *domain=@"io.github.yayayida.kittyskin";
+    if([NSBundle.mainBundle.bundleIdentifier isEqual:domain])return NSUserDefaults.standardUserDefaults;
+    return [[NSUserDefaults alloc]initWithSuiteName:domain];
 }
 static inline NSArray *readProfiles(NSDictionary *catalog,NSUserDefaults *prefs,NSUInteger *index){
     NSDictionary *saved=[prefs dictionaryForKey:@"profiles-v4"];

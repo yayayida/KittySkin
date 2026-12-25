@@ -15,11 +15,9 @@ cp LICENSE NOTICE.md src/base.css src/bubbles.css src/themes.json assets/KittySk
 if [[ ${1:-} == --local-icon ]]; then
   cp /Applications/ChatGPT.app/Contents/Resources/electron.icns "$D/Resources/KittySkin.icns"
 fi
-/usr/bin/xcrun clang "${flags[@]}" -framework Foundation -framework CoreGraphics src/Entry.m -o "$D/MacOS/KittySkin"
-/usr/bin/xcrun clang "${flags[@]}" -framework Foundation src/Launcher.m -o "$D/Helpers/KittySkinSession"
+/usr/bin/xcrun clang "${flags[@]}" -framework AppKit -framework CoreGraphics src/Entry.m -o "$D/MacOS/KittySkin"
 /usr/bin/xcrun clang "${flags[@]}" -framework AppKit src/Panel.m -o "$D/Helpers/PalettePicker"
 /usr/bin/codesign --force --timestamp=none -s - "$D/Helpers/PalettePicker"
-/usr/bin/codesign --force --timestamp=none -s - "$D/Helpers/KittySkinSession"
 /usr/bin/xattr -rd com.apple.FinderInfo "$A" 2>/dev/null || true
 /usr/bin/codesign --force --timestamp=none -s - "$A"
 echo "构建完成  $A"

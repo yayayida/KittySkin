@@ -173,16 +173,10 @@ static NSDictionary *lastPalette(NSDictionary *catalog,NSUserDefaults *prefs){
     NSArray *profiles=readProfiles(catalog,prefs,&index);
     return index<profiles.count?profiles[index]:nil;
 }
-#ifndef KITTYSKIN_TEST
-int main(int argc,char **argv){@autoreleasepool{
-    if(argc!=2)return 2;
-    NSString *mode=[NSString stringWithUTF8String:argv[1]];
-    char path[PROC_PIDPATHINFO_MAXSIZE];
-    if(proc_pidpath(getpid(),path,sizeof path)<=0)return 1;
-    NSString *helper=[NSString stringWithUTF8String:path];
-    NSString *dir=[helper.stringByDeletingLastPathComponent.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Resources"];
+static int runSession(NSString *mode,NSString *dir,void (^started)(void)){
     NSDictionary *catalog=loadCatalog(dir);
-    BOOL valid=catalog && verified();
+    NSString *usage=[NSBundle.mainBundle objectForInfoDictionaryKey:@"NSMicrophoneUsageDescription"];
+    BOOL valid=catalog && [usage isKindOfClass:NSString.class] && usage.length && verified();
     int status=running();
     Action action=actionFor(mode,status==0);
     if(action==Check){
@@ -210,11 +204,11 @@ int main(int argc,char **argv){@autoreleasepool{
     source=payload(css);
     int fd=-1;pid_t pid=launch(&fd);
     if(pid<1){notice(@"启动失败，请从「应用程序」正常打开 ChatGPT。");return 1;}
+    if(started)started();
     signal(SIGPIPE,SIG_IGN);
     listenForWindows(fd,pid);
     int code=0;
     if(!applied && waitpid(pid,&code,WNOHANG)==0)notice(@"主题连接失败，请保存草稿后重启原版。");
     while(waitpid(pid,&code,0)<0 && errno==EINTR){}
     return 0;
-}}
-#endif
+}

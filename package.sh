@@ -28,8 +28,9 @@ test "$(readlink "$mount/Applications")" = /Applications
 app="$mount/KittySkin.app"
 /usr/bin/codesign --verify --deep --strict "$app"
 /usr/bin/diff -r "$stage/KittySkin.app" "$app"
+test -n "$(/usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$app/Contents/Info.plist")"
 cmp assets/KittySkin.icns "$app/Contents/Resources/KittySkin.icns"
-for file in MacOS/KittySkin Helpers/KittySkinSession Helpers/PalettePicker; do
+for file in MacOS/KittySkin Helpers/PalettePicker; do
   test -x "$app/Contents/$file"
   /usr/bin/xcrun lipo "$app/Contents/$file" -verify_arch arm64
 done
