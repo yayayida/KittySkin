@@ -1,0 +1,312 @@
+{
+  "themes": [
+    {
+      "name": "蜜桃苏打",
+      "mine": 0,
+      "bot": 1,
+      "light": {
+        "page": "#fffbf8",
+        "rail": "#e9defb",
+        "card": "#fffeff",
+        "ridge": "#c7b0de",
+        "folder": "#ccf1e5",
+        "ink": "#574268",
+        "accent": "#855076",
+        "pad": "#ffe1ed",
+        "trim": "#ed99ba"
+      },
+      "dark": {
+        "page": "#2a2026",
+        "rail": "#432e3a",
+        "card": "#43323e",
+        "ridge": "#705467",
+        "folder": "#384e48",
+        "ink": "#f7e6eb",
+        "accent": "#f1b0cb",
+        "pad": "#513342",
+        "trim": "#b16c86"
+      }
+    },
+    {
+      "name": "蓝莓酸奶",
+      "mine": 4,
+      "bot": 3,
+      "light": {
+        "page": "#f8fbff",
+        "rail": "#dfeaff",
+        "card": "#fdfdff",
+        "ridge": "#a6bde7",
+        "folder": "#d9d8fa",
+        "ink": "#354568",
+        "accent": "#4c5b9b",
+        "pad": "#e2ecff",
+        "trim": "#91afe4"
+      },
+      "dark": {
+        "page": "#1d2236",
+        "rail": "#273756",
+        "card": "#313959",
+        "ridge": "#526897",
+        "folder": "#454269",
+        "ink": "#e8efff",
+        "accent": "#c0ceff",
+        "pad": "#314167",
+        "trim": "#779ada"
+      }
+    },
+    {
+      "name": "抹茶牛奶",
+      "mine": 2,
+      "bot": 6,
+      "light": {
+        "page": "#fbfcf5",
+        "rail": "#dcead3",
+        "card": "#fffffb",
+        "ridge": "#acbf97",
+        "folder": "#fef0bd",
+        "ink": "#394d37",
+        "accent": "#386447",
+        "pad": "#e2efd8",
+        "trim": "#91bd93"
+      },
+      "dark": {
+        "page": "#1a2721",
+        "rail": "#263e33",
+        "card": "#2f4037",
+        "ridge": "#506f59",
+        "folder": "#544935",
+        "ink": "#f0f5da",
+        "accent": "#b5dfad",
+        "pad": "#324b3a",
+        "trim": "#79a682"
+      }
+    },
+    {
+      "name": "草莓牛乳",
+      "mine": 0,
+      "bot": 6,
+      "light": {
+        "page": "#fff9fb",
+        "rail": "#ffe1e6",
+        "card": "#fffefd",
+        "ridge": "#e9adbb",
+        "folder": "#ffeccd",
+        "ink": "#603344",
+        "accent": "#a04364",
+        "pad": "#ffdae4",
+        "trim": "#f394aa"
+      },
+      "dark": {
+        "page": "#2c1c24",
+        "rail": "#512d3a",
+        "card": "#49313c",
+        "ridge": "#845361",
+        "folder": "#644539",
+        "ink": "#ffe2ed",
+        "accent": "#ffb2c9",
+        "pad": "#572c3b",
+        "trim": "#d7829f"
+      }
+    },
+    {
+      "name": "焦糖小熊",
+      "mine": 7,
+      "bot": 5,
+      "light": {
+        "page": "#fffbf3",
+        "rail": "#f4dec9",
+        "card": "#fffcf5",
+        "ridge": "#cfa880",
+        "folder": "#f4edc8",
+        "ink": "#543928",
+        "accent": "#804921",
+        "pad": "#f8e0c6",
+        "trim": "#d89961"
+      },
+      "dark": {
+        "page": "#281f1b",
+        "rail": "#45332a",
+        "card": "#453630",
+        "ridge": "#785644",
+        "folder": "#4c4836",
+        "ink": "#f5e4cf",
+        "accent": "#f6cca2",
+        "pad": "#51382a",
+        "trim": "#bf8555"
+      }
+    }
+  ],
+  "colors": [
+    {
+      "name": "蜜桃粉",
+      "light": {
+        "fill": "#ffbfd4",
+        "side": "#dc839e",
+        "ink": "#582e45"
+      },
+      "dark": {
+        "fill": "#733755",
+        "side": "#ae6484",
+        "ink": "#ffe8ef"
+      }
+    },
+    {
+      "name": "奶油黄",
+      "light": {
+        "fill": "#fff5bb",
+        "side": "#d7ad58",
+        "ink": "#51412d"
+      },
+      "dark": {
+        "fill": "#584931",
+        "side": "#95764d",
+        "ink": "#fff3c2"
+      }
+    },
+    {
+      "name": "薄荷绿",
+      "light": {
+        "fill": "#c4f2df",
+        "side": "#72b99e",
+        "ink": "#1e493b"
+      },
+      "dark": {
+        "fill": "#284e48",
+        "side": "#488575",
+        "ink": "#dbfff2"
+      }
+    },
+    {
+      "name": "香芋紫",
+      "light": {
+        "fill": "#e1d2ff",
+        "side": "#a38ad2",
+        "ink": "#44365e"
+      },
+      "dark": {
+        "fill": "#4a3a69",
+        "side": "#8973b0",
+        "ink": "#f5ecff"
+      }
+    },
+    {
+      "name": "晴空蓝",
+      "light": {
+        "fill": "#cbe8ff",
+        "side": "#7babd6",
+        "ink": "#2d425b"
+      },
+      "dark": {
+        "fill": "#2a4665",
+        "side": "#658cb8",
+        "ink": "#e3f2ff"
+      }
+    },
+    {
+      "name": "杏子橙",
+      "light": {
+        "fill": "#ffdab7",
+        "side": "#d29361",
+        "ink": "#5f3622"
+      },
+      "dark": {
+        "fill": "#634132",
+        "side": "#b17a54",
+        "ink": "#ffe5ce"
+      }
+    },
+    {
+      "name": "奶白色",
+      "light": {
+        "fill": "#fffbee",
+        "side": "#ceb590",
+        "ink": "#533f38"
+      },
+      "dark": {
+        "fill": "#473d43",
+        "side": "#917469",
+        "ink": "#fff2ee"
+      }
+    },
+    {
+      "name": "榛果棕",
+      "light": {
+        "fill": "#e8cbb4",
+        "side": "#b58970",
+        "ink": "#51322a"
+      },
+      "dark": {
+        "fill": "#5c3b36",
+        "side": "#a06b59",
+        "ink": "#fff3e8"
+      }
+    }
+  ],
+  "defaults": [
+    0,
+    0,
+    1,
+    90,
+    50,
+    24,
+    78,
+    1,
+    1,
+    1,
+    1
+  ],
+  "min": [
+    0,
+    0,
+    0,
+    60,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "max": [
+    4,
+    7,
+    7,
+    100,
+    100,
+    32,
+    100,
+    1,
+    1,
+    1,
+    1
+  ],
+  "light": {
+    "dot": "#b66e89",
+    "specular": "#ffffff",
+    "violet": "#efdbff8c",
+    "cool": "#a5f6ffac",
+    "warm": "#ffdcda86",
+    "code": "#f6f0ff",
+    "note": "#eee7fb",
+    "noteedge": "#b8a1d3",
+    "noteink": "#614981",
+    "folderink": "#497461",
+    "threadink": "#864a79",
+    "link": "#67418e"
+  },
+  "dark": {
+    "dot": "#c193ac",
+    "specular": "#ffffff56",
+    "violet": "#d3bbff50",
+    "cool": "#8ee3f34d",
+    "warm": "#ffabcc43",
+    "code": "#302938",
+    "note": "#3a314e",
+    "noteedge": "#716080",
+    "noteink": "#e2caff",
+    "folderink": "#b5d4be",
+    "threadink": "#f6bede",
+    "link": "#dabffc"
+  }
+}

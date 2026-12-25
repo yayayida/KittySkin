@@ -1,0 +1,11 @@
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M12 4H5Q3 4 3 6V19Q3 21 5 21H18Q20 21 20 19V12M9 15l4-1 9-9-3-3-9 9z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></symbol>
+<symbol id="panel" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 7Q2 5 4 5H10L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 11a9 8.5 0 1 0 -17 4L3 21l6-2a9 8.5 0 0 0 12-8Z"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M8 7l4-4 4 4M12 3v12M5 11H3V21H21V11H19"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+</defs></svg>

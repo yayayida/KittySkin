@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>蜜桃苏打 · 珍珠版 | 五款主题试色</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:0 3.5vw 28px;background:linear-gradient(150deg,var(--ps-card),var(--ps-rail));color:var(--ps-ink);font:14px/1.55 "Resource Han Rounded CN","PingFang SC",system-ui,sans-serif;min-height:100vh}
+.wrapper{max-width:1210px;margin:auto}header,.bar,.row,.top,nav,.control,.brand,.actions,.buttons,.modes,.choices{display:flex;align-items:center;gap:10px}
+nav,header,.bar,.top,.control{justify-content:space-between}nav{padding:20px 0 15px}.brand b{font-size:21px;letter-spacing:1px}.brand span{color:var(--ps-accent)}.brand img{width:36px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--ps-accent);cursor:pointer}button,select{border:0;background:none;border-radius:12px;padding:6px 11px}button:hover{background:var(--ps-rail)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ps-accent);outline-offset:2px}
+.choices{margin-bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.choices button{display:flex;justify-content:center;align-items:center;gap:12px;background:var(--ps-card);border:1px solid var(--js-line);border-radius:18px;padding:11px 2px;box-shadow:0 2px 2px var(--js-shadow)}
+.choices button[aria-pressed=true]{outline:2px solid var(--ps-accent);outline-offset:1px;font-weight:600}
+.beads{display:flex}.beads i{width:19px;height:19px;border-radius:50%;box-shadow:inset 0 2px 3px #fff9,inset 0 -2px 3px #4c205526,0 0 0 1px #46375110;margin-right:-4px;background:radial-gradient(circle at 30% 20%,white,transparent 26%),var(--c)}
+.modes{gap:3px;padding:4px;background:var(--ps-rail);border-radius:15px}
+.modes [aria-pressed=true]{background:var(--ps-card);box-shadow:0 2px 3px var(--js-shadow)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 237px;gap:17px;align-items:start}
+.shell,.studio{box-shadow:0 8px 22px -8px var(--js-contact),0 0 0 1px var(--js-line);border-radius:22px;overflow:hidden;background:var(--ps-page)}
+.shell{display:grid;grid-template-columns:clamp(175px,18vw,230px) minmax(0,1fr)}
+aside{display:flex;flex-direction:column;padding:12px 13px 0;gap:7px;min-width:0}
+.top{padding:6px 7px 15px}.traffic{display:flex;gap:7px}.traffic i{width:12px;height:12px;border-radius:50%;background:#ff665f}.traffic i+i{background:#f8bc49}.traffic i+i+i{background:#3aca67}
+.row{font-size:14px;padding:8px 11px;cursor:default}.row svg{flex-shrink:0}svg{width:17px;height:17px;vertical-align:middle}
+aside small{margin:12px 0 0 8px}.profile{margin-top:auto}.profile span{border-radius:50%;background:var(--ps-card);color:var(--ps-ink);width:26px;height:26px;text-align:center;line-height:26px}
+main{min-width:0;display:flex;flex-direction:column}header{padding:15px 23px;border-bottom:1px solid var(--js-line)}header span{opacity:.7}
+.thread-scroll-container{padding:26px clamp(20px,3vw,46px);display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:22px;font-size:16px;line-height:1.7;min-width:0}
+[data-user-message-bubble]{align-self:flex-end;max-width:94%;padding:12px 18px}
+[data-local-conversation-final-assistant]{padding:15px;max-width:100%}
+[data-turn-disclosure-button]{font-size:13px;text-align:left;min-height:30px}
+[data-turn-disclosure-button] span{padding-left:6px}
+[data-turn-response]{font-size:14px}p{margin:0 0 8px}p:last-child{margin:0}
+#steps:not([hidden]){display:grid;gap:8px;margin-top:11px;color:var(--ps-noteink)}
+#steps [data-activity-text-slot]{justify-self:start;font-size:13px}
+pre{padding:10px 12px;margin:7px 0;font:13px/1.55 Menlo,monospace;color:var(--ps-ink)}pre span{color:var(--ps-link)}pre b{color:var(--ps-folderink)}
+footer{padding:9px 5% 20px}[data-composer-layout]{padding:12px 17px}textarea{font:inherit;color:inherit;background:none;resize:none;width:100%;border:0;outline:0;cursor:text;line-height:1.6}textarea::placeholder{color:var(--ps-accent)}
+.bar{margin-top:6px;color:var(--ps-accent);font-size:12px}.bar .actions{gap:14px}[data-composer-model-picker]{padding:3px 9px}.send{display:grid;place-items:center;background:var(--ps-trim);border-radius:50%;width:29px;height:29px}
+.studio{padding:17px 16px;background:var(--ps-card)}.studio h2{margin:0;font-size:17px}.studio small{color:var(--ps-accent);line-height:1.6;display:block}
+.studio select{background:var(--ps-page);border:1px solid var(--js-line);max-width:110px;font-size:13px}
+.studio label{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:13px}
+.studio hr{border:none;border-top:1px solid var(--js-line);margin:15px 0}output{font-variant-numeric:tabular-nums;color:var(--ps-accent)}
+input[type=range]{width:100%;margin:2px 0;display:block}input[type=checkbox]{width:17px;height:17px;margin:0}
+#reset{color:var(--ps-accent);padding:4px;font-size:12px}#more{background:var(--ps-pad);width:100%;margin-top:16px;color:var(--ps-accent)}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}.studio{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.studio hr{display:none}.control,.studio small,#more{grid-column:1/-1}}
+@media(max-width:720px){.shell{display:block}aside{display:none}.choices{gap:6px}.choices button{flex-direction:column;gap:4px;font-size:12px;border-radius:12px}.brand span{display:none}.brand b{font-size:17px}.brand img{width:27px}.brand{gap:4px}nav{gap:3px}.modes button{padding:6px 8px}.studio{gap:6px 10px}.thread-scroll-container{font-size:15px}.studio select{max-width:100%}.studio label:has(select){display:grid;gap:4px}.beads i{width:15px;height:15px}.beads{padding-right:4px}}
+@media(max-width:390px){.choices{grid-template-columns:repeat(3,1fr)}.studio{grid-template-columns:1fr}.brand img{display:none}}
+</style>
+<style id="skin"></style>
+<div class="wrapper">
+<nav><div class="brand"><img src="KITTY_URI" alt=""><b>蜜桃苏打</b><span>珍珠版 · 试色间</span></div>
+<div class="modes"><button data-mode="light" aria-pressed="true">浅色</button><button data-mode="dark" aria-pressed="false">深色</button></div></nav>
+<div class="choices" aria-label="主题"></div>
+<div class="layout">
+<div class="shell">
+<aside data-sidebar-navigation-root id="app-shell-sidebar">
+<div class="top"><div class="traffic"><i></i><i></i><i></i></div>@panel@</div>
+<div class="row" data-sidebar-destination="new">@pen@ 新建对话</div><div class="row" data-sidebar-destination="search">@search@ 搜索</div>
+<small data-app-action-sidebar-section-heading>项目</small>
+<div class="row" data-app-action-sidebar-project-row>@folder@ 旅行手账</div>
+<div class="row" data-app-action-sidebar-project-row>@folder@ 灵感收集</div>
+<small data-app-action-sidebar-section-heading>最近对话</small>
+<div class="row" data-app-action-sidebar-thread-row data-app-action-sidebar-thread-active="true">@chat@ 海边拾贝</div>
+<div class="row" data-app-action-sidebar-thread-row>@chat@ 京都散步路线</div>
+<div class="row" data-app-action-sidebar-thread-row>@chat@ 小兔花笺</div>
+<div class="profile row" data-sidebar-profile><span>✿</span>我的花园</div>
+</aside>
+<main data-app-shell-main-surface><header data-app-shell-main-titlebar><strong>海边拾贝</strong><span>聊天预览</span></header>
+<div class="thread-scroll-container">
+<div data-user-message-bubble>给今天捡到的小贝壳取个名字吧！</div>
+<div><button data-turn-disclosure-button aria-expanded="false" aria-controls="steps">✧　已思考 3 秒<span>⌄</span></button>
+<div id="steps" hidden><div data-turn-response="update"><p data-markdown-text-style="assistant-message">我会照着贝壳的颜色，挑几个读起来温柔的名字。</p></div><span data-activity-text-slot>已整理 3 个名字</span></div></div>
+<div data-local-conversation-final-assistant="true">我喜欢「月光糖」。转动贝壳时，淡粉色里透出一点浅蓝，像月亮在糖纸上打了个滚。</div>
+<div data-user-message-bubble>那另外两个呢？</div>
+<div data-local-conversation-final-assistant="true">「海盐奶霜」和「蓝莓汽水」。一颗留给晚霞，一颗留给浪花。</div>
+<div data-local-conversation-final-assistant="true" id="long" hidden><p>给三枚贝壳做一页小小的收藏册吧。</p><p>第一行写下日期和海滩的名字，再按捡到的顺序把它们画下来。</p><p>最后，在旁边留一格，记录你看到的颜色。</p><pre><code><span>const</span> shell = <b>'月光糖'</b></code></pre></div>
+</div>
+<footer><div data-composer-layout data-composer-radius-variant="default" data-composer-surface-variant="default"><textarea rows="1" placeholder="写点什么，试试输入框柔光…" aria-label="输入框试写"></textarea><div class="bar"><div class="actions">@plus@<span data-composer-model-picker>Codex ﹀</span></div><div class="actions">@mic@<div class="send">@up@</div></div></div></div></footer>
+</main></div>
+<section class="studio">
+<div class="control"><h2>外观设置</h2><button id="reset">恢复默认</button></div>
+<label>我的消息<select id="v1"></select></label><label>助手回复<select id="v2"></select></label><hr>
+<div><label>气泡不透明度<output id="o3"></output></label><input id="v3" type="range" aria-label="气泡不透明度"></div>
+<div><label>背景浓度<output id="o4"></output></label><input id="v4" type="range" aria-label="背景浓度"></div>
+<div><label>圆角<output id="o5"></output></label><input id="v5" type="range" aria-label="圆角"></div>
+<div><label>珍珠光泽<output id="o6"></output></label><input id="v6" type="range" aria-label="珍珠光泽"></div><hr>
+<label>对话头像<input type="checkbox" id="v7"></label><label>进度气泡<input type="checkbox" id="v8"></label>
+<label>长文易读<input type="checkbox" id="v9"></label><label>按压效果<input type="checkbox" id="v10"></label>
+<button id="more" aria-pressed="false">查看长文与代码</button><hr>
+<small>这里仅供试色。请在珍珠版启动器中保存喜欢的组合。</small>
+</section></div></div>
+<script>
+const kit=CONFIG, el=id=>document.getElementById(id);
+let values=kit.defaults.slice(),mode='light';
+const choices=document.querySelector('.choices');
+for(const [i,t] of kit.themes.entries()){
+ const b=document.createElement('button');
+ b.innerHTML='<span class="beads" aria-hidden="true">'+[t.light.rail,kit.colors[t.mine].light.fill,kit.colors[t.bot].light.fill].map(c=>'<i style="--c:'+c+'"></i>').join('')+'</span>'+t.name;
+ b.onclick=()=>{values.splice(0,3,i,t.mine,t.bot);refresh()};choices.appendChild(b)
+}
+for(let i=1;i<11;i++){
+ const input=el('v'+i);
+ if(i<3)kit.colors.forEach((c,j)=>input.add(new Option(c.name,j)));
+ if(i>=3&&i<7){input.min=kit.min[i];input.max=kit.max[i]}
+ input.oninput=()=>{values[i]=i>=7?+input.checked:+input.value;refresh()}
+}
+const parts=kit.coat.split('/*::');
+let active='';
+function refresh(){
+ const [theme,me,bot,opacity,pattern,radius,shine,...flags]=values;
+ const m=kit.colors[me][mode],r=kit.colors[bot][mode],t=kit.themes[theme][mode];
+ const vars={...kit[mode],...t,mine:m.fill,myside:m.side,myink:m.ink,bot:r.fill,botside:r.side,botink:r.ink,opacity:opacity+'%',pattern:Math.floor(pattern*(mode==='dark'?.34:1))+'%',round:radius+'px',shine:shine+'%'};
+ const root=document.documentElement;root.dataset.theme=mode;
+ for(const [name,color] of Object.entries(vars))root.style.setProperty('--ps-'+name,color);
+ if(active!==flags.join('')){active=flags.join('');el('skin').textContent=kit.base+parts[0]+parts.slice(1).map((s,i)=>flags[i]?'/*::'+s:'').join('')}
+ for(let i=1;i<11;i++){
+  const input=el('v'+i);
+  if(i>=7)input.checked=!!values[i];else input.value=values[i];
+  if(i>2&&i<7)el('o'+i).textContent=values[i]+(i===5?' px':'%')
+ }
+ Array.from(choices.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===theme)));
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;refresh()});
+el('reset').onclick=()=>{values=kit.defaults.slice();refresh()};
+el('more').onclick=()=>{el('long').hidden=!el('long').hidden;el('more').textContent=el('long').hidden?'查看长文与代码':'收起长文与代码';el('more').setAttribute('aria-pressed',String(!el('long').hidden));if(!el('long').hidden)el('long').scrollIntoView({block:'nearest'})};
+const toggle=document.querySelector('[data-turn-disclosure-button]');
+toggle.onclick=()=>{el('steps').hidden=!el('steps').hidden;toggle.setAttribute('aria-expanded',String(!el('steps').hidden));toggle.querySelector('span').textContent=el('steps').hidden?'⌄':'⌃'};
+refresh();
+</script>
+</html>
