@@ -1,4 +1,4 @@
-/* Pearl 2.0, local chat only. No text parsing, no running effects. */
+/* KittySkin 2.1, local chat only. No text parsing, no running effects. */
 @media screen and (forced-colors:none){
 .thread-scroll-container{
  --js-stationery:var(--ps-page);
@@ -37,11 +37,12 @@
 [data-user-message-bubble]:not([data-user-message-has-prompt="false"]),
 [data-local-conversation-final-assistant="true"]:not(:empty){
  --p-fill:color-mix(in srgb,var(--p-solid) var(--ps-opacity),transparent);
- --p-ray:color-mix(in srgb,var(--ps-specular) var(--ps-shine),transparent);
+ --p-gloss:var(--ps-shine);
+ --p-ray:color-mix(in srgb,var(--ps-specular) var(--p-gloss),transparent);
  --p-soft:color-mix(in srgb,var(--p-ray) 64%,transparent);
- --p-cool:color-mix(in srgb,var(--ps-cool) var(--ps-shine),transparent);
- --p-warm:color-mix(in srgb,var(--ps-warm) var(--ps-shine),transparent);
- --p-violet:color-mix(in srgb,var(--ps-violet) var(--ps-shine),transparent);
+ --p-cool:color-mix(in srgb,var(--ps-cool) var(--p-gloss),transparent);
+ --p-warm:color-mix(in srgb,var(--ps-warm) var(--p-gloss),transparent);
+ --p-violet:color-mix(in srgb,var(--ps-violet) var(--p-gloss),transparent);
  color:var(--p-text)!important;
  background:
    radial-gradient(ellipse 26px 3px at 32px 5px,var(--p-ray),transparent),
@@ -122,7 +123,7 @@
 @media screen and (forced-colors:none){
  [data-local-conversation-final-assistant=true]:has(:is(p:nth-of-type(n+3),li:nth-of-type(n+5),pre,table,h2,h3)){
   --p-solid:color-mix(in srgb,var(--ps-bot) 45%,var(--ps-card));
-  --p-fill:var(--p-solid);--ps-shine:24%;
+  --p-fill:var(--p-solid);--p-gloss:min(24%,var(--ps-shine));
  }
  [data-local-conversation-final-assistant=true]:has(:is(p:nth-of-type(n+3),li:nth-of-type(n+5),pre,table,h2,h3)) :is(p,li){line-height:1.86!important}
 }

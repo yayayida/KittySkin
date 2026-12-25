@@ -1,4 +1,4 @@
-/* Peach Soda • Base surfaces and contrast fallbacks. */
+/* KittySkin • Base surfaces and contrast fallbacks. */
 @media screen and (forced-colors: none) {
  :root, [data-theme="light"] {
   --js-paper:#fff9f6; --js-rail:#f2edfc; --js-card:#fffeff; --js-ink:#40374e;

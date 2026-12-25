@@ -1,4 +1,4 @@
-// Peach Soda for the signed Codex desktop app. ARC, Foundation, no web server.
+// KittySkin for the signed Codex desktop app. ARC, Foundation, no web server.
 #import <Foundation/Foundation.h>
 #import <spawn.h>
 #import <sys/wait.h>
@@ -19,7 +19,7 @@ static int run(NSString *file,NSArray *args) {
     [t waitUntilExit];return t.terminationStatus;
 }
 static void notice(NSString *message){
-    NSString *s=[NSString stringWithFormat:@"display dialog \"%@\" with title \"蜜桃苏打 · Codex\" buttons {\"知道了\"} default button 1",message];
+    NSString *s=[NSString stringWithFormat:@"display dialog \"%@\" with title \"KittySkin\" buttons {\"知道了\"} default button 1",message];
     run(@"/usr/bin/osascript",@[@"-e",s]);
 }
 static BOOL verified(void){
@@ -45,10 +45,10 @@ static NSString *payload(NSString *css) {
     NSString *quoted=[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
     return [NSString stringWithFormat:
        @"(()=>{if(window!==window.top||location.protocol!=='app:'||location.host!=='-'||location.pathname!=='/index.html'||(new URLSearchParams(location.search).get('initialRoute')||'').startsWith('/avatar-overlay'))return false;"
-        "if(document.__peachSodaV2)return true;"
+        "if(document.__kittySkinV2)return true;"
         "const style=new CSSStyleSheet();style.replaceSync(%@[0]);"
         "document.adoptedStyleSheets=[...document.adoptedStyleSheets,style];"
-        "Object.defineProperty(document,'__peachSodaV2',{value:true});return true;})()",quoted];
+        "Object.defineProperty(document,'__kittySkinV2',{value:true});return true;})()",quoted];
 }
 // Only the app's own main UI page is eligible. No DOM reads, scripts from disk or network.
 static BOOL eligible(NSDictionary *t){
@@ -98,7 +98,7 @@ static void receiveMessage(NSData *data){
             NSString *sid=m[@"result"][@"sessionId"];
             if(!sid){[windows removeObjectForKey:key];return;}
             windows[key]=sid;
-            sendCommand(@"Page.addScriptToEvaluateOnNewDocument",@{@"source":source,@"worldName":@"PeachSodaStyle"},sid,nil);
+            sendCommand(@"Page.addScriptToEvaluateOnNewDocument",@{@"source":source,@"worldName":@"KittySkinStyle"},sid,nil);
             sendCommand(@"Runtime.evaluate",@{@"expression":source,@"returnByValue":@YES},sid,key);
         }else if([item[0] isEqual:@"Runtime.evaluate"]&&[m[@"result"][@"result"][@"value"] isEqual:@YES])applied=YES;
     }
@@ -175,15 +175,15 @@ int main(int argc,char **argv){@autoreleasepool{
         printf("verified=%d running=%d presets=%lu\n",valid,status==0,(unsigned long)[catalog[@"themes"] count]);
         return valid&&status>=0&&makeCSS(dir,catalog,catalog[@"defaults"])?0:1;
     }
-    if(!valid){notice(@"请检查 ChatGPT.app 的安装位置、签名与珍珠版资源文件。本次未启动。");return 1;}
+    if(!valid){notice(@"请检查 ChatGPT.app 的安装位置、签名与 KittySkin 资源文件。本次未启动。");return 1;}
     if(status<0){notice(@"无法确认 ChatGPT 是否已退出，本次未启动。");return 1;}
     NSString *pair=selection(dir,status==0);
     if(!pair){notice(@"设置面板未能打开，当前会话没有改动。");return 1;}
     if(status==0||!pair.length)return 0;
     NSArray *v=[NSJSONSerialization JSONObjectWithData:[pair dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
     NSString *css=makeCSS(dir,catalog,v);
-    if(!css){notice(@"无法载入主题。请重新构建珍珠版。");return 1;}
-    if(running()!=1){notice(@"设置已保存。请完全退出 ChatGPT 后重新使用珍珠版。");return 0;}
+    if(!css){notice(@"无法载入主题。请重新构建 KittySkin。");return 1;}
+    if(running()!=1){notice(@"设置已保存。请完全退出 ChatGPT 后重新使用 KittySkin。");return 0;}
     source=payload(css);
     int fd=-1;pid_t pid=launch(&fd);
     if(pid<1){notice(@"启动失败，请从「应用程序」正常打开 ChatGPT。");return 1;}

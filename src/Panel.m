@@ -79,9 +79,9 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
 -(void)build:(NSString*)dir running:(BOOL)running {
     _controls=[NSMutableArray new];_labels=[NSMutableArray new];
     _window=[[NSPanel alloc]initWithContentRect:NSMakeRect(0,0,490,530) styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
-    _window.title=@"蜜桃苏打 · 珍珠版";_window.hidesOnDeactivate=NO;
+    _window.title=@"KittySkin";_window.hidesOnDeactivate=NO;
     NSView *box=_window.contentView;
-    label(box,@"小兔花笺",NSMakeRect(24,482,180,29),20,YES);
+    label(box,@"外观设置",NSMakeRect(24,482,180,29),20,YES);
     label(box,@"预览跟随系统深浅色",NSMakeRect(344,487,128,18),12,NO);
     _sample=[[Sampler alloc]initWithFrame:NSMakeRect(24,360,442,114)];
     _sample.data=_data;
@@ -116,7 +116,7 @@ static NSTextField *label(NSView *box,NSString *str,NSRect frame,CGFloat pts,BOO
         ctl.tag=i;ctl.target=self;ctl.action=@selector(edit:);[ctl setAccessibilityLabel:labels[i]];
         [box addSubview:ctl];[_controls addObject:ctl];
     }
-    label(box,running?@"ChatGPT 正在运行。保存后，请在下次完全退出时从珍珠版启动。":@"选择主题会重置两种气泡颜色。字体沿用 ChatGPT 的外观设置。",NSMakeRect(24,76,452,22),12,NO);
+    label(box,running?@"ChatGPT 正在运行。保存后，请在下次完全退出时从 KittySkin 启动。":@"选择主题会重置两种气泡颜色。字体沿用 ChatGPT 的外观设置。",NSMakeRect(24,76,452,22),12,NO);
     NSArray *titles=@[@"恢复默认",@"取消",running?@"保存设置":@"保存并启动"];
     for(int i=0;i<3;i++){
         NSButton *b=[NSButton buttonWithTitle:titles[i] target:self action:i==0?@selector(reset:):i==1?@selector(cancel:):@selector(done:)];
@@ -131,14 +131,22 @@ int main(int argc,char **argv){@autoreleasepool{
     NSString *dir=[NSString stringWithUTF8String:argv[1]];
     [NSApplication sharedApplication];[NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];[NSApp finishLaunching];
     Picker *p=[Picker new];p.data=loadCatalog(dir);if(!p.data)return 2;
-    NSUserDefaults *prefs=[[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.peach-soda"];
+    NSUserDefaults *prefs=[[NSUserDefaults alloc]initWithSuiteName:@"io.github.yayayida.kittyskin"];
     NSArray *v=[prefs arrayForKey:@"palette-v2"];
     p.values=[(validOptions(p.data,v)?v:p.data[@"defaults"]) mutableCopy];
     [p build:dir running:!strcmp(argv[2],"open")];
 #ifdef SNAPSHOT
     [p reset:nil];
     for(int i=0;i<[p.data[@"themes"] count];i++){NSPopUpButton *menu=p.controls[0];[menu selectItemAtIndex:i];[p edit:menu];if(!validOptions(p.data,p.values))return 4;}
-    [p reset:nil];NSView *view=p.window.contentView;
+    if([p.controls[0] indexOfSelectedItem]==4 && [p.controls[Reply] indexOfSelectedItem]!=1)return 8;
+    [p reset:nil];
+    if(![p.values isEqual:p.data[@"defaults"]]||![p.window.title isEqual:@"KittySkin"])return 6;
+    for(int i=0;i<OptionCount;i++){
+        NSControl *control=p.controls[i];
+        NSInteger actual=i<3?[(NSPopUpButton*)control indexOfSelectedItem]:control.integerValue;
+        if(actual!=[p.values[i] integerValue])return 7;
+    }
+    NSView *view=p.window.contentView;
     NSBitmapImageRep *bmp=[view bitmapImageRepForCachingDisplayInRect:view.bounds];
     [view cacheDisplayInRect:view.bounds toBitmapImageRep:bmp];
     return [[bmp representationUsingType:NSBitmapImageFileTypePNG properties:@{}]writeToFile:@"build/panel.png" atomically:YES]?0:5;

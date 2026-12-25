@@ -5,12 +5,12 @@ if ! /usr/bin/xcrun --find clang >/dev/null 2>&1; then
   echo "请先运行 xcode-select --install 安装 Apple 命令行工具。"
   exit 1
 fi
-A="build/蜜桃苏打·珍珠版.app"
+A="build/KittySkin.app"
 D="$A/Contents"
 mkdir -p "$D/MacOS" "$D/Helpers" "$D/Resources"
 cp src/Info.plist "$D/Info.plist"
 cp src/base.css src/pearl.css src/themes.json assets/Peach.icns assets/bunnies.webp assets/hello-kitty.webp "$D/Resources/"
-/usr/bin/xcrun clang -Os -fobjc-arc -Wall -framework Foundation src/Launcher.m -o "$D/MacOS/PeachSoda"
+/usr/bin/xcrun clang -Os -fobjc-arc -Wall -framework Foundation src/Launcher.m -o "$D/MacOS/KittySkin"
 /usr/bin/xcrun clang -Os -fobjc-arc -Wall -framework AppKit src/Panel.m -o "$D/Helpers/PalettePicker"
 /usr/bin/codesign --force --timestamp=none -s - "$D/Helpers/PalettePicker"
 /usr/bin/xattr -rd com.apple.FinderInfo "$A" 2>/dev/null || true

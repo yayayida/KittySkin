@@ -2,9 +2,19 @@
 #import "../src/Launcher.m"
 #include <assert.h>
 int main(int argc,char **argv){@autoreleasepool{
-    NSString *dir=@"build/蜜桃苏打·珍珠版.app/Contents/Resources";
+    NSString *dir=@"build/KittySkin.app/Contents/Resources";
     NSDictionary *c=loadCatalog(dir);
     assert(c&&validOptions(c,c[@"defaults"]));
+    NSArray *defaults=@[@1,@4,@3,@61,@48,@32,@7,@1,@1,@1,@1];
+    assert([defaults isEqual:c[@"defaults"]]);
+    assert([c[@"themes"][[defaults[Theme] intValue]][@"name"] isEqual:@"蓝莓酸奶"]);
+    assert([c[@"colors"][[defaults[Mine] intValue]][@"name"] isEqual:@"晴空蓝"]);
+    assert([c[@"colors"][[defaults[Reply] intValue]][@"name"] isEqual:@"香芋紫"]);
+    NSDictionary *caramel=c[@"themes"][4];
+    assert([caramel[@"name"] isEqual:@"焦糖小熊"]);
+    assert([c[@"colors"][[caramel[@"bot"] intValue]][@"name"] isEqual:@"奶油黄"]);
+    NSString *css=makeCSS(dir,c,defaults);
+    assert([css containsString:@"--ps-opacity:61%;--ps-pattern:48%;--ps-round:32px;--ps-shine:7%;"]);
     assert(!validOptions(c,@[]) && !validOptions(c,@[@"x"]));
     assert(!eligible(@{@"type":@"page",@"url":@"https://example.com/"}));
     assert(!eligible(@{@"type":@"frame",@"url":@"app://-/index.html"}));
